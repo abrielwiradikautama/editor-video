@@ -1,0 +1,582 @@
+[
+  {
+    "file": "1-108.mp3",
+    "duration_sec": 2.14,
+    "category": "ambience",
+    "use_when": "Klip suara/jeda singkat untuk selingan transisi atau sisipan meme ringan",
+    "visual_trigger": "scene_cut",
+    "gain_db": -16,
+    "tone": "meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "Minecraft Eat.mp3",
+    "duration_sec": 1.7,
+    "category": "pop",
+    "use_when": "Adegan karakter makan, mengonsumsi objek, atau elemen muncul cepat bertahap",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -14,
+    "tone": "clean",
+    "max_play_sec": 1.7
+  },
+  {
+    "file": "a-few-moments-later-sponge-bob-sfx-fun.mp3",
+    "duration_sec": 2.04,
+    "category": "whoosh",
+    "use_when": "Transisi lompatan waktu atau jeda antar adegan bernuansa komedi",
+    "visual_trigger": "scene_cut",
+    "gain_db": -12,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.4
+  },
+  {
+    "file": "ack.mp3",
+    "duration_sec": 5.04,
+    "category": "impact",
+    "use_when": "Reaksi tercekik, panik, atau situasi konyol yang terjadi mendadak",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -14,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.4
+  },
+  {
+    "file": "ah-capek-ah-komeng.mp3",
+    "duration_sec": 0.97,
+    "category": "error_scratch",
+    "use_when": "Ekspresi lelah, pasrah, atau kecewa ringan dengan nuansa komedi lokal",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -12,
+    "tone": "vocal_meme",
+    "max_play_sec": 0.97
+  },
+  {
+    "file": "aku-butuh-medkit.mp3",
+    "duration_sec": 2.28,
+    "category": "error_scratch",
+    "use_when": "Momen darurat, sekarat, butuh pertolongan, atau kondisi hampir gagal total",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -12,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "alamak-najisnyee.mp3",
+    "duration_sec": 1.54,
+    "category": "error_scratch",
+    "use_when": "Reaksi jijik, menolak sesuatu secara komedi, atau momen cringe",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -12,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.54
+  },
+  {
+    "file": "among-us-role-reveal-sound.mp3",
+    "duration_sec": 4.62,
+    "category": "riser",
+    "use_when": "Pengungkapan peran, rahasia, fakta mengejutkan, atau plot twist misterius",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -14,
+    "tone": "clean",
+    "max_play_sec": 1.8
+  },
+  {
+    "file": "anime-wow-sound-effect.mp3",
+    "duration_sec": 4.21,
+    "category": "chime_ting",
+    "use_when": "Momen kagum, takjub, dan terpana melihat hasil bagus atau hal luar biasa",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -14,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "baby-laughing-meme.mp3",
+    "duration_sec": 6.64,
+    "category": "ambience",
+    "use_when": "Reaksi tertawa lepas, mengejek halus, atau momen lucu berkepanjangan",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -15,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "bone-crack.mp3",
+    "duration_sec": 1.1,
+    "category": "impact",
+    "use_when": "Benturan keras, efek patah, atau adegan fisik yang terasa ngilu",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -13,
+    "tone": "clean",
+    "max_play_sec": 1.1
+  },
+  {
+    "file": "bruh-sound-effect_WstdzdM.mp3",
+    "duration_sec": 0.86,
+    "category": "error_scratch",
+    "use_when": "Momen canggung, tidak masuk akal, atau kekecewaan datar",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -12,
+    "tone": "vocal_meme",
+    "max_play_sec": 0.86
+  },
+  {
+    "file": "capcut-explosion-sound.mp3",
+    "duration_sec": 3.24,
+    "category": "impact",
+    "use_when": "Ledakan dramatis, punchline meledak, atau efek kehancuran besar",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -15,
+    "tone": "clean",
+    "max_play_sec": 1.4
+  },
+  {
+    "file": "cave11_0QWMESM.mp3",
+    "duration_sec": 3.53,
+    "category": "ambience",
+    "use_when": "Suasana horor, mencekam, misterius, atau hening yang menyeramkan",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -16,
+    "tone": "clean",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "cihuy-1.mp3",
+    "duration_sec": 2.69,
+    "category": "chime_ting",
+    "use_when": "Selebrasi kemenangan, rasa senang, atau momen berhasil/beruntung",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "correct.mp3",
+    "duration_sec": 1.3,
+    "category": "chime_ting",
+    "use_when": "Jawaban benar, poin tervalidasi, checklist hijau, atau fakta akurat",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -13,
+    "tone": "clean",
+    "max_play_sec": 1.3
+  },
+  {
+    "file": "ding-sound-effect_2.mp3",
+    "duration_sec": 2.98,
+    "category": "chime_ting",
+    "use_when": "Munculnya ide baru, poin penting, atau notifikasi informasi kunci",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -14,
+    "tone": "clean",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "duck-toy-sound.mp3",
+    "duration_sec": 0.96,
+    "category": "pop",
+    "use_when": "Sensor kata lucu, gerakan konyol, atau elemen visual muncul ringan",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -13,
+    "tone": "meme",
+    "max_play_sec": 0.96
+  },
+  {
+    "file": "eh-eh-ehhhh.mp3",
+    "duration_sec": 7.11,
+    "category": "riser",
+    "use_when": "Kepanikan meningkat, situasi hampir celaka, atau reaksi kaget beruntun",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -14,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.8
+  },
+  {
+    "file": "faaah.mp3",
+    "duration_sec": 1.96,
+    "category": "error_scratch",
+    "use_when": "Momen gagal dramatis, jatuh, atau reaksi terkejut penuh penyesalan",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "french-meme-song.mp3",
+    "duration_sec": 14.6,
+    "category": "ambience",
+    "use_when": "Latar musik jeda komedi panjang, momen santai/konyol, atau montase lucu",
+    "visual_trigger": "scene_cut",
+    "gain_db": -18,
+    "tone": "bed",
+    "max_play_sec": 4.0
+  },
+  {
+    "file": "gila-kamu.mp3",
+    "duration_sec": 13.87,
+    "category": "ambience",
+    "use_when": "Reaksi tidak percaya, tercengang hebat, atau sindiran panjang bernada heboh",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -15,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "hey-antek-antek-asing-prabowo.mp3",
+    "duration_sec": 3.21,
+    "category": "impact",
+    "use_when": "Momen tuduhan dramatis, konspirasi komedi, atau punchline tegas",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.4
+  },
+  {
+    "file": "hidup-jokowi.mp3",
+    "duration_sec": 1.78,
+    "category": "impact",
+    "use_when": "Seruan semangat, selebrasi ironis/komedi, atau penutup punchline",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.78
+  },
+  {
+    "file": "hihuu.mp3",
+    "duration_sec": 0.84,
+    "category": "pop",
+    "use_when": "Ekspresi jenaka singkat, kejutan kecil, atau pop-in elemen lucu",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 0.84
+  },
+  {
+    "file": "huh-cat-meme.mp3",
+    "duration_sec": 0.3,
+    "category": "pop",
+    "use_when": "Reaksi bingung seketika, tanda tanya muncul, atau momen tidak paham",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -12,
+    "tone": "vocal_meme",
+    "max_play_sec": 0.3
+  },
+  {
+    "file": "ih-takotnyee.mp3",
+    "duration_sec": 2.08,
+    "category": "error_scratch",
+    "use_when": "Reaksi takut bercanda, mengintimidasi secara sarkas, atau menghindar",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "iwak-tempe_qQhH9Em.mp3",
+    "duration_sec": 16.93,
+    "category": "ambience",
+    "use_when": "Latar komedi santai bertema keseharian lokal atau montase jenaka",
+    "visual_trigger": "scene_cut",
+    "gain_db": -17,
+    "tone": "bed",
+    "max_play_sec": 4.0
+  },
+  {
+    "file": "jokowi-kaget.mp3",
+    "duration_sec": 0.42,
+    "category": "impact",
+    "use_when": "Kaget mendadak, zoom-in cepat ke wajah/objek, atau reaksi spontan",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -12,
+    "tone": "vocal_meme",
+    "max_play_sec": 0.42
+  },
+  {
+    "file": "jokowi-saya-akan-lawan.mp3",
+    "duration_sec": 0.86,
+    "category": "impact",
+    "use_when": "Momen perlawanan tegas, tekad kuat, atau transisi menuju aksi balasan",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -12,
+    "tone": "vocal_meme",
+    "max_play_sec": 0.86
+  },
+  {
+    "file": "kerja-kerja-kerja.mp3",
+    "duration_sec": 14.83,
+    "category": "ambience",
+    "use_when": "Montase kesibukan, kerja keras, atau latar adegan produktif/cepat",
+    "visual_trigger": "scene_cut",
+    "gain_db": -17,
+    "tone": "bed",
+    "max_play_sec": 4.0
+  },
+  {
+    "file": "kids-saying-yay-sound-effect_3.mp3",
+    "duration_sec": 8.18,
+    "category": "chime_ting",
+    "use_when": "Selebrasi ramai, pencapaian sukses, atau momen bahagia bersama",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -15,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "loading-lost-connection-green-screen-with-sound-effect-2.mp3",
+    "duration_sec": 2.74,
+    "category": "error_scratch",
+    "use_when": "Momen otak nge-lag, koneksi terputus, atau kebingungan total",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -14,
+    "tone": "meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "long-brain-fart.mp3",
+    "duration_sec": 11.86,
+    "category": "error_scratch",
+    "use_when": "Adegan canggung berkepanjangan, gagal fokus, atau lelucon datar",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -15,
+    "tone": "meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "mac-quack.mp3",
+    "duration_sec": 1.18,
+    "category": "error_scratch",
+    "use_when": "Peringatan kesalahan sistem, gagal input, atau sensor komedi singkat",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -13,
+    "tone": "clean",
+    "max_play_sec": 1.18
+  },
+  {
+    "file": "metal-gear-alert-sound-effect_XKoHReZ.mp3",
+    "duration_sec": 1.93,
+    "category": "impact",
+    "use_when": "Peringatan bahaya mendadak, ketahuan, atau munculnya tanda seru besar",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -13,
+    "tone": "clean",
+    "max_play_sec": 1.4
+  },
+  {
+    "file": "minecraft-drinking-sound-effect.mp3",
+    "duration_sec": 1.87,
+    "category": "pop",
+    "use_when": "Adegan minum/isi energi atau jeda santai di tengah narasi",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -14,
+    "tone": "clean",
+    "max_play_sec": 1.4
+  },
+  {
+    "file": "minecraft-eat.mp3",
+    "duration_sec": 1.7,
+    "category": "pop",
+    "use_when": "Adegan makan/mengambil item atau elemen muncul cepat bertahap",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -14,
+    "tone": "clean",
+    "max_play_sec": 1.7
+  },
+  {
+    "file": "minecraft-sword-swing (1).mp3",
+    "duration_sec": 0.89,
+    "category": "whoosh",
+    "use_when": "Ayunan cepat, transisi swipe tajam, atau tebasan aksi",
+    "visual_trigger": "scene_cut",
+    "gain_db": -13,
+    "tone": "clean",
+    "max_play_sec": 0.89
+  },
+  {
+    "file": "minecraft-sword-swing.mp3",
+    "duration_sec": 0.89,
+    "category": "whoosh",
+    "use_when": "Ayunan cepat, transisi swipe tajam, atau perpindahan adegan dinamis",
+    "visual_trigger": "scene_cut",
+    "gain_db": -13,
+    "tone": "clean",
+    "max_play_sec": 0.89
+  },
+  {
+    "file": "minecraft-villager-sound-effect.mp3",
+    "duration_sec": 1.36,
+    "category": "pop",
+    "use_when": "Reaksi bergumam/skeptis, dialog NPC lucu, atau karakter muncul",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.36
+  },
+  {
+    "file": "minecraft_click.mp3",
+    "duration_sec": 0.89,
+    "category": "pop",
+    "use_when": "Klik tombol UI, seleksi menu, atau teks/ikon muncul presisi",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -12,
+    "tone": "clean",
+    "max_play_sec": 0.89
+  },
+  {
+    "file": "minecraft_hit_soundmp3converter.mp3",
+    "duration_sec": 1.1,
+    "category": "impact",
+    "use_when": "Pukulan kena sasaran, damage masuk, atau hentakan teks/objek",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -13,
+    "tone": "clean",
+    "max_play_sec": 1.1
+  },
+  {
+    "file": "mlbb-new-message-notification.mp3",
+    "duration_sec": 0.34,
+    "category": "chime_ting",
+    "use_when": "Notifikasi pesan masuk, pop-up chat, atau info baru muncul cepat",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -12,
+    "tone": "clean",
+    "max_play_sec": 0.34
+  },
+  {
+    "file": "oh-my-god-meme.mp3",
+    "duration_sec": 1.67,
+    "category": "impact",
+    "use_when": "Reaksi syok tak percaya atas kejadian besar atau pengungkapan mengejutkan",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.67
+  },
+  {
+    "file": "prikitiw.mp3",
+    "duration_sec": 2.19,
+    "category": "chime_ting",
+    "use_when": "Godaan jenaka, momen flirty komedi, atau punchline ringan",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "quiz-salah.mp3",
+    "duration_sec": 1.8,
+    "category": "error_scratch",
+    "use_when": "Jawaban salah, mitos terbantahkan, atau larangan/kesalahan fatal",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -13,
+    "tone": "clean",
+    "max_play_sec": 1.8
+  },
+  {
+    "file": "shock-kaget.mp3",
+    "duration_sec": 2.43,
+    "category": "impact",
+    "use_when": "Kejutan dramatis, plot twist mendadak, atau efek tegang",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -14,
+    "tone": "clean",
+    "max_play_sec": 1.4
+  },
+  {
+    "file": "squidward-walk-effect.mp3",
+    "duration_sec": 3.53,
+    "category": "pop",
+    "use_when": "Karakter berjalan konyol, pergerakan lucu, atau langkah kaki komedi",
+    "visual_trigger": "spring_pop_in",
+    "gain_db": -14,
+    "tone": "meme",
+    "max_play_sec": 1.4
+  },
+  {
+    "file": "tuco-get-out (1).mp3",
+    "duration_sec": 8.45,
+    "category": "impact",
+    "use_when": "Penolakan keras atau teriakan mengusir saat ada hal menyebalkan/salah",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -14,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.4
+  },
+  {
+    "file": "villager-complete-trade.mp3",
+    "duration_sec": 1.03,
+    "category": "chime_ting",
+    "use_when": "Kesepakatan tercapai, tugas selesai, atau transaksi/proses berhasil",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -13,
+    "tone": "clean",
+    "max_play_sec": 1.03
+  },
+  {
+    "file": "vine-boom-sound-effect_KT89XIq.mp3",
+    "duration_sec": 1.28,
+    "category": "impact",
+    "use_when": "Penekanan fakta mengejutkan, zoom wajah dramatis, atau punchline keras",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -14,
+    "tone": "clean",
+    "max_play_sec": 1.28
+  },
+  {
+    "file": "vine-boom.mp3",
+    "duration_sec": 1.31,
+    "category": "impact",
+    "use_when": "Dentuman penekanan kalimat penting, sindiran tajam, atau zoom-in cepat",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -14,
+    "tone": "clean",
+    "max_play_sec": 1.31
+  },
+  {
+    "file": "what_.!.mp3",
+    "duration_sec": 1.62,
+    "category": "impact",
+    "use_when": "Kebingungan ekstrem atau keterkejutan terhadap kejadian aneh/absurd",
+    "visual_trigger": "punch_in_shake",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.62
+  },
+  {
+    "file": "wong-ditawari-sound.mp3",
+    "duration_sec": 1.65,
+    "category": "error_scratch",
+    "use_when": "Reaksi menolak atau bingung saat ditawari sesuatu secara komedi",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -13,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.65
+  },
+  {
+    "file": "wow-ada-eskrim-nak-nak-nak.mp3",
+    "duration_sec": 4.05,
+    "category": "chime_ting",
+    "use_when": "Kegirangan berlebihan melihat sesuatu yang menarik atau menggoda",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -14,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "yiipppeeee.mp3",
+    "duration_sec": 2.69,
+    "category": "chime_ting",
+    "use_when": "Euforia lucu, perayaan kemenangan kecil, atau rasa puas",
+    "visual_trigger": "climax_reveal",
+    "gain_db": -14,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  },
+  {
+    "file": "yo-ndak-tau.mp3",
+    "duration_sec": 2.6,
+    "category": "error_scratch",
+    "use_when": "Jawaban menghindar atau tidak tahu dengan nada polos komedi",
+    "visual_trigger": "red_cross_x",
+    "gain_db": -12,
+    "tone": "vocal_meme",
+    "max_play_sec": 1.5
+  }
+]
