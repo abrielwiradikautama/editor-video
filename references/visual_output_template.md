@@ -14,11 +14,13 @@ Pilih format sesuai permintaan. Gunakan format ringkas untuk instruksi editing b
 
 ## Peta scene dan aset
 
+Lihat [metode peta scene](scene_map_method.md) untuk definisi pola dan cara menghitung aset.
+
 Untuk permintaan peta produksi, gunakan tabel ringkas berikut. Satu baris adalah satu scene, bukan satu frame.
 
 | ID / waktu | Potongan naskah | Pola | Aset baru / reuse | Pose atau keadaan utama | Gerak, edit, SFX |
 |---|---|---|---|---|---|
-| S01 / waktu nyata atau ±perkiraan | Kalimat atau beat | A pose chain; B still; C before/after; D bicara; E panorama; F perubahan waktu; G reveal; H reuse; I flash; J jeda grafis | 4 file baru / 1 reuse | A duduk → mulai menguap → menguap; B bereaksi → ikut menguap | Latar terkunci, zoom pelan; SFX dari katalog atau tanpa SFX |
+| S01 / waktu nyata atau ±perkiraan | Kalimat atau beat | A pose chain; B still; C before/after; D bicara; E panorama; F perubahan waktu; G reveal; H reuse; I flash; J jeda grafis | 6 file baru / 0 reuse | A duduk → mulai menguap → menguap; B bereaksi → ikut menguap | Latar terkunci, zoom pelan; SFX dari katalog atau tanpa SFX |
 
 Catat jumlah **file unik baru** terpisah dari jumlah pemakaian gambar di timeline. Jika adegan membutuhkan banyak pose, sebut pose pentingnya; jangan buat satu baris untuk setiap gambar kecuali pengguna meminta daftar prompt lengkap. Tandai timecode/durasi yang belum diukur sebagai perkiraan.
 
