@@ -25,4 +25,4 @@ Satu kalimat tentang tujuan edit yang selesai.
 
 Gunakan timestamp aktual hanya jika media/timeline sudah diperiksa. Jika belum, tulis perkiraan atau berikan urutan edit tanpa timestamp. Sebut track, tombol, atau langkah UI hanya jika diperlukan untuk aplikasi yang dipakai pengguna.
 
-Jangan mengisi template dengan riset niche, ide topik, naskah baru, atau storyboard aset yang tidak diminta. Jangan menyatakan file sudah diedit, diputar, atau diekspor jika tindakan itu belum dilakukan.
+Isi hanya informasi yang terkait dengan edit video. Jangan menyatakan file sudah diedit, diputar, atau diekspor jika tindakan itu belum dilakukan.
