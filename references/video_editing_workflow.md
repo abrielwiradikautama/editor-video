@@ -1,47 +1,50 @@
-# Alur Kerja Editing Video
+# Workflow Editing Video
 
-Panduan ini hanya untuk menyunting footage atau project video yang tersedia.
+Gunakan panduan ini untuk mengubah footage atau project video yang sudah tersedia. Baca hanya bagian yang cocok dengan jenis bahan dan edit yang diminta.
 
-## 1. Tetapkan hasil edit
+## 1. Kenali sumber dan hasil yang diminta
 
-Pahami jenis pekerjaan: memotong, menyusun ulang klip, mempercepat pacing, menambah subtitle, merapikan audio, membuat transisi/efek, atau mengekspor. Gunakan aplikasi yang tampak dari project atau konteks. Jangan mulai pekerjaan lain di luar edit yang diminta.
+- Tentukan apakah sumbernya project editor, satu atau beberapa video, audio dengan visual, subtitle, PNG pose, atau video referensi.
+- Catat edit yang diminta: trim, susun ulang, pacing, crop/format, subtitle, audio, overlay, transisi, atau ekspor.
+- Pertahankan spesifikasi project. Jangan otomatis mengubah video menjadi Shorts 9:16.
 
 ## 2. Periksa project dan media
 
-Sebelum mengubah timeline, cek bahan yang tersedia: project editor, footage, audio, subtitle, gambar, durasi, dimensi frame, frame rate, dan track yang sudah ada bila informasinya bisa dibaca. Jangan menebak isi media atau timecode.
+- Project editor: temukan file project/entrypoint, timeline atau komposisi, media yang dipakai, dan folder output. Edit project aslinya bila alatnya tersedia; pertahankan struktur sumber.
+- Footage: baca durasi, ukuran frame, rasio, frame rate, stream audio, dan metadata lain yang diperlukan memakai alat yang tersedia seperti `ffprobe`.
+- Subtitle/transkrip: gunakan file yang diberikan atau transkripsi yang dapat diperiksa. Tandai bagian ucapan yang tidak pasti dan jangan membuat dialog pengganti.
+- PNG pose: periksa urutan, ukuran, rasio, transparansi, dan perubahan pose. Jangan menganggap gambar memiliki layer terpisah.
+- Gambar baru untuk video: rencanakan shot dan daftar PNG dahulu, lalu ikuti [pipeline aset PNG 2D](png_asset_creation.md). Latar, tokoh, dan properti tetap berupa gambar; ilusi kedalaman memakai layer/parallax 2D, bukan scene 3D.
 
-Gunakan timecode dari timeline atau media yang diperiksa. Jika sumber waktu tidak dapat dibaca, tandai arahan waktunya sebagai perkiraan atau berikan urutan klip tanpa timestamp presisi.
+## 3. Terapkan edit di tempat yang tepat
 
-## 3. Kerjakan edit inti
+- Gunakan integrasi editor yang cocok dengan project. Untuk project HyperFrames, ikuti skill dan konfigurasi HyperFrames yang tersedia di workspace. Untuk project Descript, gunakan integrasi Descript bila tersedia.
+- Bila tidak ada project editor dan permintaannya cocok, gunakan alat video yang tersedia atau FFmpeg. Pertahankan sumber dan simpan project/output baru.
+- Potong pada jeda atau batas aksi yang masuk akal. Hindari memutus suku kata, gerakan penting, atau kesinambungan visual.
+- Susun ulang klip sesuai brief. Jangan mengubah makna ucapan, urutan fakta, atau konteks klip.
+- Gunakan cut langsung sebagai dasar. Pakai transisi, zoom, shake, blur, atau gerak kamera hanya untuk tujuan yang terlihat dalam brief atau referensi.
+- Gunakan rasio, ukuran, frame rate, codec, dan jalur ekspor dari brief/project. Jika spesifikasi tidak tersedia dan pemilihannya akan mengubah hasil, tanyakan singkat.
 
-- Potong bagian yang diminta dan pertahankan bagian yang sudah berfungsi.
-- Susun klip sesuai urutan yang diminta. Jangan mengubah makna, urutan fakta, atau isi ucapan tanpa arahan.
-- Rapikan jeda dan ritme berdasarkan audio, aksi, dan tujuan edit. Hindari potongan yang memutus kata, gerakan, atau kontinuitas.
-- Gunakan cut langsung sebagai pilihan dasar. Tambahkan dissolve, wipe, zoom, shake, blur, atau motion hanya jika memang mendukung perpindahan atau penekanan.
-- Pertahankan framing dan rasio project kecuali pengguna meminta format lain. Jangan otomatis mengubah video menjadi 9:16.
+## 4. Caption, overlay, dan gaya Shorts
 
-## 4. Subtitle, gambar, dan efek
+- Sinkronkan caption ke ucapan. Periksa ejaan, durasi baca, kontras, dan posisi terhadap wajah serta elemen UI platform.
+- Render teks yang harus presisi sebagai teks editor/HTML/ASS, bukan teks yang digambar ke dalam gambar generatif.
+- Jika pengguna memberi referensi gaya Shorts, ambil pola visual yang benar-benar terlihat. Perkiraan ritme cepat dapat dipakai sebagai titik awal lalu disesuaikan dengan ucapan dan kompleksitas informasi; jangan menjadikan jeda 1,5–2 detik sebagai aturan tetap.
+- Untuk detail pola dari analisis AI Studio yang dilampirkan pengguna, baca [pola visual Shorts](shorts_visual_patterns.md). Perlakukan klaim retensi dan pola universal di sana sebagai hipotesis, bukan hasil yang terukur.
 
-- Pakai teks subtitle dari file atau ucapan yang tersedia. Jangan mengarang transkrip.
-- Sinkronkan caption dengan ucapan, jaga keterbacaan, dan hindari menutup wajah atau informasi penting.
-- Tambahkan judul, label, atau overlay hanya sesuai brief. Untuk angka dan ejaan presisi, gunakan teks editor yang dapat diperiksa.
-- Gunakan SFX dari [katalog SFX](sfx_catalog.json) bila cocok. Sebut nama file persis; bila tidak ada yang sesuai atau tidak dibutuhkan, jangan memaksakan SFX.
-- Jangan menambahkan gerak kamera atau efek dekoratif secara otomatis.
+## 5. Audio
 
-## 5. Audio dan ekspor
+- Pertahankan dialog/voiceover sebagai fokus utama. Sesuaikan musik dan SFX agar tidak menutupi ucapan.
+- Cek awal/akhir audio, sinkronisasi, level puncak, dan potensi clipping setelah edit jika alat mendukungnya.
+- Sebelum memakai SFX dari katalog, pastikan file dengan nama persis itu ada di folder aset project. Jika tidak ada, pilih berkas yang tersedia atau biarkan tanpa SFX.
 
-- Jaga ucapan tetap jelas terhadap musik dan SFX. Periksa level puncak dan sinkronisasi jika alat tersedia.
-- Gunakan format ekspor dari brief atau project. Jika tidak ada, jangan mengasumsikan resolusi, frame rate, codec, atau platform.
-- Simpan project/output terpisah agar sumber tetap tersedia, kecuali pengguna secara spesifik meminta penggantian.
+## 6. Preview, ekspor, dan pemeriksaan
 
-## 6. Pemeriksaan hasil
+- Preview bagian yang diubah, termasuk sedikit sebelum dan sesudah cut; periksa juga awal dan akhir video.
+- Periksa tidak ada frame hitam, media hilang, subtitle tertutup/terpotong, audio putus, transisi tak sengaja, atau perubahan framing yang tidak diminta.
+- Setelah ekspor, periksa file yang benar-benar dihasilkan: durasi, resolusi, frame rate, stream audio/video, dan pemutaran pada beberapa titik penting.
+- Jika alat tidak dapat memutar atau merender hasil, sebutkan batas pemeriksaan itu. Jangan menyamakan lint/check struktur dengan pemeriksaan visual hasil akhir.
 
-Untuk edit langsung, tinjau playback atau file hasil di sekitar titik edit dan pada bagian awal/akhir. Periksa:
+## 7. Laporkan hasil
 
-- cut tidak memotong kata atau aksi penting;
-- audio tidak terputus, terlambat, atau clipping;
-- subtitle sesuai ucapan dan berada dalam area aman;
-- tidak ada frame hitam, media hilang, atau transisi yang tidak disengaja;
-- durasi, dimensi, dan frame rate sesuai brief/project bila dapat diverifikasi.
-
-Jika hanya memberi instruksi, tandai bagian yang perlu dicek pengguna. Bedakan edit yang sudah diterapkan dari saran yang belum diterapkan.
+Ringkas perubahan yang diterapkan, path project atau video hasil, dan bagian yang diperiksa. Pisahkan tindakan yang sudah dilakukan dari saran atau langkah yang belum dijalankan.
