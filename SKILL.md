@@ -30,27 +30,27 @@ Membantu meriset dan menjaga konsistensi niche, lalu menyiapkan Shorts/Reels dar
 - Ambil timecode dari audio/SRT/video yang diperiksa. Bila belum diukur, nyatakan perkiraan atau hilangkan timecode. Jangan memberi timestamp presisi berdasarkan tebakan.
 - Waktu dan pola dari analisis pengguna adalah contoh untuk dipertimbangkan, bukan rumus universal.
 
-## Alur Produksi
-
-### 1. Riset dan Penguncian Niche
+## Fase 1: Riset dan Penguncian Niche
 
 Identifikasi minat, audiens, gaya produksi yang dapat dibuat rutin, serta batasan topik. Petakan pilar konten dan ide yang relevan. Buat Kartu Kunci Niche berisi niche, pilar, gaya bahasa/visual, dan batasan; minta persetujuan sebelum merencanakan topik baru.
 
-### 2. Naskah SRT
+## Fase 2: Produksi dalam Empat Tahap
+
+### Tahap 1: Naskah SRT
 
 Sesuaikan durasi dengan brief, rekaman suara, atau platform yang diminta. Buka dengan hook jelas; susun isi dengan kalimat aktif, bukti/contoh konkret, penjelasan, dan payoff. Tutup dengan CTA atau callback/loop bila cocok. Pecah subtitle agar nyaman dibaca dan sinkron dengan ucapan. Jika diminta, berikan versi TTS bertag dan subtitle bersih secara terpisah.
 
-### 3. Arahan Visual dan Storyboard
+### Tahap 2: Arahan Visual dan Storyboard
 
 Untuk setiap permintaan visual, muat playbook dan template yang relevan. Terjemahkan momen narasi menjadi adegan dengan aset, susunan, aksi/pose, arah gerak, dan SFX bila cocok. Pilih PNG transparan, panorama bergerak, pose full-scene, atau reuse berdasarkan aksi dan bukti; jangan paksakan satu metode ke semua adegan.
 
 Gunakan satu baris ringkas per momen visual. Pecah adegan saat tempat, aksi, bukti, reaksi, atau punchline berubah. Jangan mengubah setiap kata benda menjadi pose atau memaksa jumlah pose/durasi tetap. Uraian per 100/200 ms hanya diberikan bila diminta atau bila analisis sumber memang dilakukan pada ketelitian tersebut.
 
-### 4. Prompt Aset
+### Tahap 3: Prompt Aset
 
 Jaga identitas karakter, pakaian, gaya, perspektif, dan pencahayaan sesuai proyek. Nyatakan aset mana yang baru, perlu pose/ekspresi lain, bisa diduplikasi, atau dipakai ulang. Pilih PNG transparan untuk layer mandiri dan pose full-scene saat kontak tangan/objek perlu menyatu. Sebut pembuatan AI video hanya bila memang diminta atau didukung oleh hasil yang tersedia.
 
-### 5. Spesifikasi Gerak, SFX, dan Render
+### Tahap 4: Spesifikasi Gerak, SFX, dan Render
 
 Berikan spesifikasi teknis atau kode Gemini/agy-remotion hanya bila diminta. Untuk setiap adegan, rincikan timing, layer, transisi, kamera, subtitle, dan SFX seperlunya. Jangan menambahkan wiggle, pendulum, pan, zoom, atau shake secara otomatis. SFX harus berasal dari katalog; jika tidak ada yang cocok, tulis “tanpa SFX”. Ikuti format dan frame rate yang diminta pengguna.
 
