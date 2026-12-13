@@ -4,7 +4,7 @@ Panduan ini hanya untuk menyunting footage atau project video yang tersedia.
 
 ## 1. Tetapkan hasil edit
 
-Pahami jenis pekerjaan: memotong, menyusun ulang klip, mempercepat pacing, menambah subtitle, merapikan audio, membuat transisi/efek, atau mengekspor. Gunakan aplikasi yang tampak dari project atau konteks. Jangan mulai riset topik atau menulis ulang naskah kecuali diminta terpisah.
+Pahami jenis pekerjaan: memotong, menyusun ulang klip, mempercepat pacing, menambah subtitle, merapikan audio, membuat transisi/efek, atau mengekspor. Gunakan aplikasi yang tampak dari project atau konteks. Jangan mulai pekerjaan lain di luar edit yang diminta.
 
 ## 2. Periksa project dan media
 
