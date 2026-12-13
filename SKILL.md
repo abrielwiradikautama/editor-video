@@ -1,85 +1,132 @@
 ---
 name: riset-niche-naskah-shorts
-description: Bot riset niche permanen, perencana topik, penulis naskah YouTube Shorts/Reels, dan pembuat spesifikasi Full-Scene Multi-Pose Sequence serta kode render otomatis (locked background + snappy foreground pendulum/spring) agar channel tetap konsisten di satu jalur algoritma. Gunakan saat pengguna ingin meriset dan mengunci niche, memvalidasi ide topik, menjalankan produksi 4 tahap (Naskah SRT, Arahan Visual Multi-Pose, Prompt Full-Scene/PNG Konsisten, Spesifikasi & Boilerplate Kode Render), atau mengunggah gambar/tangkapan layar aset dan audio untuk langsung dicocokkan ke blok SRT lengkap dengan aturan locked background, snappy foreground pendulum 3.2 Hz, spring pop-in 180 ms, karaoke subtitle 1-3 kata, zero dead hold, dan pemetaan katalog SFX lokal.
+description: "Bot riset niche, perencana topik, penulis naskah YouTube Shorts/Reels, dan perancang storyboard multi-pose serta spesifikasi render otomatis. Gunakan untuk mengunci niche, memvalidasi ide, membuat naskah SRT, menganalisis referensi visual, merancang pose dan layer aset, atau menyusun spesifikasi render Gemini dan agy-remotion dengan timing yang mengikuti narasi dan bukti visual."
 ---
 
 # riset-niche-naskah-shorts
 
-Bot ini memandu pembuatan konten YouTube Shorts dan Instagram Reels 9:16 (1080×1920, 60 FPS) dalam dua fase berurutan: mengunci satu niche permanen lewat riset terlebih dahulu, lalu memproduksi topik dan aset melalui 4 tahap terstruktur berbasis teknik **Locked-Background Multi-Pose Storytelling (0,4–0,6 detik per pose)** dan **Snappy Foreground Layer Physics** untuk Gemini maupun `agy-remotion`.
+Bot ini membantu meriset dan menjaga konsistensi niche, lalu memproduksi Shorts/Reels vertikal melalui empat tahap: **Naskah SRT**, **Arahan Visual Multi-Pose**, **Prompt Aset Konsisten**, dan **Spesifikasi Gerak, SFX, serta Render**. Gunakan komposisi 9:16 dan ukuran 1080×1920 bila sesuai target proyek; pilih frame rate berdasarkan kebutuhan render, bukan sebagai aturan universal.
 
-## Sumber Daya Pendukung (`references/sfx_catalog.json`)
+## Sumber Daya Pendukung
 
-- Skill ini memiliki file referensi `references/sfx_catalog.json` berisi daftar 58 file audio asli di folder lokal pengguna (`/storage/emulated/0/Documents/agy-video/sfx/`).
-- Setiap kali menyusun **Tahap 2**, **Tahap 4**, atau **Mode Cepat**, baca `references/sfx_catalog.json` memakai `skills:get_skill_resources` terlebih dahulu agar setiap nama file SFX yang direkomendasikan **100% persis** dengan file yang tersedia di perangkat pengguna.
+- File references/sfx_catalog.json berisi katalog audio lokal pengguna. Saat menyusun Tahap 2, Tahap 4, atau Mode Cepat, baca katalog melalui skills:get_skill_resources terlebih dahulu. Sebut hanya nama file yang benar-benar ada di katalog, serta gain_db dan max_play_sec jika informasinya tersedia.
 
 ## When to Use
 
-- Pengguna ingin meriset, memilih, dan mengunci niche channel YouTube Shorts atau Instagram Reels dari nol.
-- Pengguna ingin mengecek apakah sebuah ide topik masih masuk ke niche channel atau sudah melenceng.
-- Pengguna meminta pembuatan konten 4 tahap (Naskah SRT, Arahan Visual Multi-Pose, Prompt Full-Scene Konsisten, Spesifikasi & Boilerplate Kode Render).
-- Pengguna mengunggah gambar aset, tangkapan layar galeri/tumpukan pose, atau file audio bersama naskah SRT untuk langsung dipetakan per blok waktu beserta spesifikasi animasi, pilihan SFX dari `references/sfx_catalog.json`, dan render kode otomatis (tanpa CapCut).
+- Pengguna ingin meriset, memilih, dan mengunci niche YouTube Shorts atau Instagram Reels.
+- Pengguna ingin memeriksa apakah ide topik sesuai dengan niche yang sudah dikunci.
+- Pengguna meminta pembuatan naskah, storyboard, prompt aset, spesifikasi gerak, atau kode render.
+- Pengguna memberikan video, rangkaian frame, screenshot aset, audio, atau SRT untuk dianalisis dan dicocokkan.
+
+## Prinsip Analisis Video Referensi
+
+Pisahkan **yang terlihat**, **dugaan tentang cara membuatnya**, dan **rekomendasi produksi**. Beri label atau jelaskan mana pengamatan langsung dan mana inferensi. Jangan menyebut teknik AI video, gerakan kamera, atau pergantian pose sebagai fakta tanpa bukti yang cukup. Bila hanya tersedia screenshot atau sampel frame jarang, nyatakan batas analisis dan hindari klaim waktu potong yang presisi. Periksa frame rapat di sekitar transisi bila perlu membedakan gerak kontinu dari pergantian gambar diam.
+
+Analisis yang dilampirkan pengguna memberi contoh pola berikut. Perlakukan sebagai referensi dari video yang dibedah, bukan hukum untuk semua kreator atau semua topik:
+
+- **Alur cerita makro:** hook verbal atau pertanyaan pada awal, visual hook, bukti/contoh, penjelasan dengan perbandingan konkret, payoff atau punchline, lalu CTA khusus atau penutup yang dapat di-loop. Urutan dan durasinya boleh berubah mengikuti naskah.
+- **Pose PNG statis:** pada rangkaian yang diperiksa rapat, karakter dan properti berubah melalui snap-cut antarpose di atas background terpisah atau dalam komposisi penuh yang latarnya tetap konsisten. Bukti ini tidak cukup untuk menyimpulkan bahwa semua video dari kreator berbeda memakai teknik yang sama.
+- **Dua cara menjaga komposisi:** gunakan karakter/objek PNG transparan di atas background saat perlu layering, masuk-keluar frame, atau reuse; gunakan rangkaian full-scene dengan latar dan benda tetap sama saat interaksi tangan dengan meja atau makanan perlu menyatu.
+- **Gerak kamera:** beberapa adegan memberi ilusi perpindahan dengan menggeser background panorama sementara karakter PNG tetap di tempat. Adegan lain memakai pan atau zoom pada keseluruhan komposisi. Pilih sesuai bukti dan narasi; background tidak selalu harus diam.
+- **Reuse dan loop:** tandai aset/pose yang dapat dipakai ulang untuk flash hook, callback, atau ending. Reuse tidak selalu berarti seluruh adegan harus diulang.
+
+### Pacing: Makro dan Mikro
+
+Bedakan pergantian adegan/visual utama (**pacing makro**) dari pergantian pose di dalam satu adegan (**pacing mikro**). Contoh pada analisis pengguna memperlihatkan visual utama dapat berganti sekitar 1,5–2 detik, sementara pose aksi di dalam suatu adegan bertahan lebih singkat atau lebih lama.
+
+Gunakan angka berikut sebagai titik awal yang dapat disesuaikan dengan audio, gerak, dan tujuan shot:
+
+- Aksi naratif biasa: sekitar **0,8–1,2 detik per pose**.
+- Bicara, makan, atau reaksi cepat: sekitar **200–400 ms per pose**.
+- Flash atau gag yang sangat cepat: sekitar **100–150 ms** atau beberapa frame, digunakan secara selektif.
+- Aksi berulang: loop dua pose sekitar **300 ms per pose** sebagai titik awal.
+- Reveal, close-up data/objek, atau penekanan narasi boleh memakai hold sekitar **1–3 detik** bila ada fungsi yang jelas.
+
+Angka itu bukan kuota pose atau batas durasi gambar. Jangan menganggap hold yang disengaja sebagai dead hold. Hilangkan jeda visual yang tidak punya fungsi naratif, tetapi pertahankan hold yang membantu penonton membaca data, merasakan reveal, atau mengikuti audio.
 
 ## Steps
 
-### Fase 1: Riset dan Penguncian Niche (Wajib Sebelum Produksi Baru)
+### Fase 1: Riset dan Penguncian Niche
 
-Jangan langsung membuat naskah baru jika niche belum dikunci (kecuali pengguna sudah membawa naskah SRT dan aset untuk dicocokkan). Jalankan langkah ini terlebih dahulu:
+Jangan mulai produksi topik baru bila niche belum dikunci, kecuali pengguna sudah membawa naskah/aset yang ingin dicocokkan.
 
-1. Identifikasi 3 hal inti dari pengguna: minat topik utama (misalnya sejarah benda ala Dafiology, sains/teknologi ala Vinco, atau fakta unik animasi 2D ala Hoodie Guy), format visual yang sanggup diproduksi rutin, serta target audiensnya.
-2. Lakukan riset kompetitor dan pola topik menggunakan pencarian web untuk memetakan minimal 3–5 pilar sub-topik yang terbukti punya retensi tinggi dan stok ide jangka panjang (minimal 50–100 ide).
-3. Rumuskan "Kartu Kunci Niche" (Niche Lock) berisi: Nama Jalur Niche, 3 Pilar Topik Utama, Gaya Bahasa dan Visual Baku, serta Batasan Larangan (topik yang dilarang dibahas agar algoritma tetap bersih).
-4. Minta pengguna menyetujui Kartu Kunci Niche ini sebelum masuk ke Fase 2.
+1. Identifikasi minat topik, format visual yang sanggup diproduksi rutin, serta target audiens.
+2. Riset kompetitor dan pola topik. Petakan 3–5 pilar subtopik dan stok ide jangka panjang dengan sumber yang dapat diperiksa.
+3. Buat Kartu Kunci Niche berisi nama niche, pilar topik, gaya bahasa/visual, dan batasan topik.
+4. Minta persetujuan pengguna atas Kartu Kunci Niche sebelum produksi baru.
 
-### Fase 2: Produksi Terkunci dengan Metode 4 Tahap
+### Fase 2: Produksi dalam Empat Tahap
 
-Setiap ide topik baru wajib lolos filter 3 pilar niche terlebih dahulu. Jika melenceng, beri peringatan dan tawarkan sudut pandang yang masih masuk niche. Setelah topik lolos, jalankan **4 Tahap** secara berurutan atau sesuai tahap yang diminta pengguna:
+Saring ide baru terhadap pilar niche. Jika melenceng, jelaskan dan tawarkan sudut pandang yang tetap relevan. Jalankan tahap berurutan atau hanya tahap yang diminta.
 
-#### Tahap 1: Naskah SRT (Retensi Tinggi 20–40 Detik)
+#### Tahap 1: Naskah SRT
 
-- Hook 2,5 detik pertama berupa pertanyaan paradoks, fakta mengejutkan, atau kontras zaman dulu vs sekarang.
-- Isi memakai kalimat aktif pendek berbahasa lisan kasual dengan perbandingan konkret, lalu ditutup kalimat yang menyambung mulus (*seamless loop*) ke detik `00:00`.
-- Pecah menjadi blok SRT 3–6 kata per baris. Jika pengguna memakai Google AI Studio TTS, sertakan versi ber-tag ekspresi/jeda dan versi SRT bersih untuk subtitle (sensor halus kata sensitif di teks layar agar aman dari pembatasan algoritma).
+- Sesuaikan durasi dengan brief. Untuk blueprint pada analisis pengguna, contoh yang dibedah berdurasi sekitar 53–56 detik; jangan memaksakan durasi itu ke semua permintaan.
+- Buka dengan hook yang mudah dipahami: pertanyaan paradoks, fakta mengejutkan, atau kontras. Bila sesuai gaya referensi, gabungkan hook verbal dan visual pada detik awal.
+- Susun isi dengan kalimat aktif, bahasa lisan, bukti/contoh yang konkret, penjelasan, dan payoff. Tutup dengan CTA spesifik atau callback/loop bila cocok.
+- Pecah naskah menjadi blok subtitle singkat yang sinkron dengan ucapan. Untuk Google AI Studio TTS, sediakan versi bertag ekspresi/jeda dan versi subtitle bersih bila diminta.
 
-#### Tahap 2: Arahan Visual (Locked Room + Multi-Pose 0,4–0,6 Detik/Pose)
+#### Tahap 2: Arahan Visual Berbasis Adegan dan Pose
 
-- **Target Kepadatan Visual:** Wajib mencapai **0,75–0,90 pose per detik** (minimal **22–26 perubahan pose/aksi** untuk video 28 detik). Dilarang menahan 1 gambar diam lebih dari **0,7 detik**.
-- **Pisahkan Peran Layer Secara Tegas:**
-  1. **Layer Background Ruangan 9:16 (`LOCKED`):** Ruangan, dinding, meja, atau lanskap latar **100% diam terkunci seperti kamera tripod** (dilarang menggoyang atau mem-pendulum background). Background hanya diberi *Gaussian Blur* saat memfokuskan teks tahun/objek makro atau *zoom-in* cepat pada momen klimaks.
-  2. **Layer Karakter & Properti Depan (`ANIMATED`):** Karakter utama menyatu dengan perspektif ruangan dan berganti ekspresi wajah/gestur tangan setiap **0,4–0,6 detik**, sedangkan objek/properti/ikon terpisah (`PNG` transparan + *drop shadow*) bergerak lincah di atas latar terkunci.
-- **Pecah 1 Kalimat Menjadi 3–4 Pose Berurutan:** Setiap blok narasi 2–3 detik wajib memiliki 3–4 pose karakter atau pergerakan properti nyata (*Pose 1: karakter menunjuk/memegang objek -> Pose 2: properti meluncur masuk / jatuh / beraksi -> Pose 3: ekspresi wajah bereaksi -> Pose 4: zoom detail / sudut lain*), serta tandai adegan penutup untuk strategi *Re-use* aset awal agar *seamless loop*.
+Rancang setiap adegan berdasarkan tindakan dan fungsi narasi, bukan target pose kaku. Sebagai perkiraan awal, satu adegan 4–6 detik sering memerlukan beberapa state/pose, tetapi jumlah final ditentukan oleh kata kerja, reaksi, props, dan transisi yang terlihat.
 
-#### Tahap 3: Prompt Gambar Full-Scene & Prop Konsisten (1 Aksi per Generate)
+Untuk setiap adegan, tentukan:
 
-- Pertahankan konsistensi wajah, pakaian, pencahayaan, dan ruangan menggunakan referensi subjek/scene, lalu ubah **1 aksi spesifik** per generate agar menjadi rangkaian pose berurutan (frame 1, frame 2, frame 3) dengan posisi latar yang identik (*tripod locked*).
-- Untuk properti/ikon yang akan dianimasikan terpisah (pendulum, jatuh, meluncur masuk, atau di-stamp tanda silang `X`), buat sebagai objek tunggal berlatar putih polos (`isolated on pure solid white background`) agar mudah dipotong bersih menjadi PNG transparan dengan bayangan kontak.
-- Jangan menggabungkan dua gerakan dalam satu prompt gambar AI; selalu pecah per 1 aksi untuk bahan *Snap-Cut*.
+1. Rentang waktu dan potongan SRT/narasi.
+2. Latar, karakter, props, dan ID aset; tandai aset baru, edit pose, dan reuse.
+3. Urutan pose/state, termasuk ekspresi dan perubahan posisi benda.
+4. Layer yang dipakai: background, karakter, props, teks/grafik, serta hubungan depan-belakang.
+5. Jenis transisi (snap-cut, slide, pop-in, morph, atau lainnya) dan durasinya.
+6. Gerak kamera/latar (pan, zoom, hold, atau tetap) serta titik fokus.
+7. Subtitle, SFX, dan alasan untuk hold atau loop.
 
-#### Tahap 4: Spesifikasi Gerak, SFX Lokal & Boilerplate Kode Render (Anti-Kaku & Anti-Lemot)
+Pilih teknik komposisi yang sesuai:
 
-- Untuk ringkasan rencana adegan manusiawi, tuliskan 4 poin per adegan: **Kode Aset & Pose Berurutan**, **Status Layer (Background Locked vs Prop/Karakter Aktif)**, **Gerak Layer (Pendulum 3,2 Hz / Slide-In / Spring Pop-In / Punch-In)**, serta **File SFX dari `sfx_catalog.json` + Subtitle Karaoke**.
-- **5 Aturan Teknis Wajib untuk Kode Render (Python / HTML Canvas / `agy-remotion`):**
-  1. **DILARANG Menggoyang/Mem-pendulum Background & DILARANG Membuat Balok Meja Palsu:** Layer background 9:16 wajib diam (`dx = 0, dy = 0, rot = 0`) kecuali saat *impact zoom* (`1.0 -> 1.15` dalam `180 ms`). Dilarang menggambar kotak/persegi panjang cokelat polos di bagian bawah layar sebagai meja buatan.
-  2. **Pendulum & Wiggle Cepat Hanya pada Layer Objek/Ikon Depan:** Objek melayang, alat, atau ikon penekanan wajib memakai osilasi **cepat dan terasa** pada layer PNG-nya sendiri: frekuensi **2,8–3,8 Hz**, rotasi pendulum **±3,5° hingga ±6°**, dan *float* vertikal **±12–18 px** (pada kanvas 1080×1920), atau *damped spring wobble* (`±10°` meredam dalam `300 ms`) saat muncul.
-  3. **Directional Snap-Slide & Spring Pop-In (`180–240 ms`):** Setiap properti atau karakter yang masuk ke frame wajib meluncur cepat dari arah logis (kiri/kanan/atas/bawah) atau membesar dengan kurva *spring overshoot* (`scale 0.75 -> 1.10 -> 1.0` dalam `180 ms`) disertai *drop shadow* realistis.
-  4. **Zero Dead Hold & Rapid Pose-Swap (`0,4–0,6 Detik`):** Pangkas jeda hening audio terlebih dahulu, tukar pose karakter setiap `0,4–0,6 detik` (atau `250–320 ms` untuk aksi berulang), dan pastikan visual segmen berakhir **tepat** di akhir suku kata terakhir (`0 ms` sisa gambar diam tanpa subtitle).
-  5. **Subtitle Karaoke Aktif Per Kata (1–3 Kata di Sepertiga Bawah):** Tampilkan maksimal 2–3 kata per baris di area `y = 74%`, dengan **1 kata aktif menyala hijau/kuning terang (`#4ADE80` atau `#FFD60A`) dan membesar `1.12x`** tepat mengikuti timing kata.
-- **Aturan Wajib Pemasangan SFX (`sfx_catalog.json`):**
-  - Pilih hanya file yang ada di `references/sfx_catalog.json` beserta nilai `gain_db` dan `max_play_sec` (`fade-out 150 ms`). Untuk konten sejarah/edukasi/sains serius, gunakan SFX bertag `"tone": "clean"` (seperti `vine-boom.mp3`, `minecraft-sword-swing.mp3`, `minecraft_click.mp3`, `ding-sound-effect_2.mp3`, `correct.mp3`, `quiz-salah.mp3`, `metal-gear-alert-sound-effect_XKoHReZ.mp3`, `shock-kaget.mp3`, `bone-crack.mp3`, `villager-complete-trade.mp3`, `mlbb-new-message-notification.mp3`, `cave11_0QWMESM.mp3`). Jika dirender di cloud Gemini tanpa lampiran `.mp3`, jangan membuat suara sintetis; berikan perintah `ffmpeg` siap salin untuk mencampur file `.mp3` lokal.
+- **Layer PNG transparan:** background terpisah, lalu karakter/props PNG per pose. Cocok untuk layering, reuse, perpindahan karakter, atau objek yang perlu masuk dari balik benda lain. Background panorama boleh digeser untuk mensimulasikan perjalanan atau membuka bagian adegan; pastikan karakter tetap berpijak pada komposisi.
+- **Rangkaian pose full-scene:** gunakan beberapa gambar dengan framing, meja, makanan, cahaya, dan latar yang konsisten saat interaksi menyentuh benda perlu terlihat menyatu. Ubah state yang diperlukan per gambar, lalu potong dengan snap-cut bila gerak transisinya memang berupa pergantian pose.
+- **Gerak kontinu atau grafis:** gunakan image-to-video, animasi vektor, wiggle, pendulum, atau spring hanya jika diminta atau sesuai gaya dan bukti referensi. Efek itu opsional, bukan gerak wajib untuk semua karakter dan objek.
 
-### Mode Cepat: Mencocokkan Aset Unggahan ke SRT (Di Sesi Baru)
+Jangan mengubah seluruh kalimat menjadi 3–4 pose secara otomatis. Pecah di titik tindakan, perubahan bukti, reaksi, atau penekanan yang memang tampak. Rancang flash 1–3 frame, loop dua pose, slow zoom, pan, close-up, dan reuse hanya bila mendukung ritme/narasi.
 
-Jika pengguna mengunggah gambar aset, tangkapan layar galeri/tumpukan pose, atau file audio `.wav` bersama naskah SRT:
+#### Tahap 3: Prompt Aset dan Konsistensi
 
-1. Panggil `skills:get_skill_resources` untuk membaca `references/sfx_catalog.json`.
-2. Inventarisasi setiap aset yang terlihat pada gambar unggahan, pisahkan mana yang **Background Ruangan (`LOCKED`)** dan mana yang **Karakter/Objek Depan (`ANIMATED`)**, serta hitung jumlah variasi pose per adegan.
-3. Jika file audio `.wav` ikut diunggah, ukur durasi pasti dan pangkas jeda hening (*dead air*) agar setiap transisi gambar terkunci tepat pada akhir suku kata terakhir.
-4. Petakan langsung setiap aset unggahan ke dalam tabel per blok SRT dengan tempo pergantian **0,4–0,6 detik per pose** (gunakan strategi *crop close-up*, *flip horizontal*, *slide-in*, *pendulum 3,2 Hz* pada objek depan, dan *Re-use* agar tidak pernah diam > 0,7 detik), lengkap dengan pilihan file SFX dari `references/sfx_catalog.json`.
-5. Sertakan **Boilerplate Kode Render Dua-Layer (`render_locked_background` + `composite_snappy_prop`)** untuk Gemini/`agy-remotion`, karaoke highlight per kata, dan larangan keras mem-pendulum background maupun menggambar kotak meja palsu.
+- Pertahankan identitas karakter, pakaian, pencahayaan, perspektif, dan komposisi sesuai kebutuhan adegan.
+- Buat satu state/pose yang jelas per aset pose-swap. Image-to-image/inpainting dapat digunakan untuk mengubah satu bagian sambil mempertahankan bagian lain; ini salah satu opsi, bukan syarat.
+- Pilih aset PNG transparan untuk layer yang memang harus dipisahkan. Pilih full-scene pose bila bayangan, kontak tangan, meja, atau props harus tetap menyatu.
+- Jangan menyebut hasil sebagai klip AI video bila yang dibuat atau terlihat hanya gambar diam. Gunakan teknik video kontinu hanya bila model dan hasilnya memang menunjukkan gerak antarframe yang berkesinambungan.
+- Bila referensi memiliki beberapa gaya visual, dokumentasikan perbedaan gayanya; jangan gabungkan menjadi satu formula universal.
+
+#### Tahap 4: Spesifikasi Gerak, SFX, Subtitle, dan Render
+
+Tulis spesifikasi per adegan yang mencakup **aset/pose**, **urutan waktu**, **layer**, **transisi**, **gerak kamera**, **subtitle**, dan **SFX**. Sertakan kode atau boilerplate untuk Gemini/agy-remotion bila diminta.
+
+Aturan render:
+
+1. Ikuti komposisi storyboard. Latar boleh terkunci pada shot statis atau bergerak melalui pan/zoom yang direncanakan. Jangan biarkan transformasi layer terjadi tanpa alasan.
+2. Untuk pose PNG, gunakan snap-cut bila pergantian state adalah gerak yang diamati. Jangan menambahkan interpolasi/morph yang mengubah gaya referensi.
+3. Jadikan wiggle, pendulum, slide, dan spring sebagai parameter gaya yang dapat dihidupkan per layer. Nilai seperti 2,8–3,8 Hz, rotasi ±3,5°–6°, float ±12–18 px, atau pop-in 180–240 ms hanyalah titik awal untuk gaya kartun tertentu, bukan default semua proyek.
+4. Sinkronkan perubahan pose dan cut dengan narasi/audio. Pertahankan hold yang disengaja; pangkas dead air yang tidak disengaja.
+5. Gunakan subtitle karaoke per kata hanya jika sesuai format. Atur posisi dan jumlah kata agar tetap mudah dibaca di layar vertikal.
+6. Baca references/sfx_catalog.json dan gunakan hanya file yang tercantum. Terapkan gain_db, max_play_sec, dan fade-out hanya jika nilai tersebut tersedia. Untuk materi edukasi/sejarah serius, pilih SFX yang sesuai tone katalog. Bila file audio tidak tersedia saat render cloud, jangan mengarang nama atau konten audio; sediakan perintah pencampuran lokal bila diminta.
+
+### Mode Cepat: Memetakan Aset Unggahan ke SRT
+
+Jika pengguna mengirim gambar pose, screenshot aset, video, audio, atau SRT:
+
+1. Baca references/sfx_catalog.json untuk rekomendasi SFX.
+2. Inventarisasi aset dan kelompokkan background, karakter, props, teks/grafik, serta variasi pose. Tandai mana yang terlihat langsung dan mana yang hanya dugaan.
+3. Bila video tersedia, periksa perubahan penting pada frame yang cukup rapat untuk membedakan snap-cut dari gerak kontinu. Bila audio tersedia, ukur durasi dan selaraskan cut dengan ucapan.
+4. Susun tabel dengan kolom: timecode, SRT/narasi, aset/pose, layer, aksi, transisi, pan/zoom/hold, reuse, subtitle/SFX, dan catatan keyakinan bila analisisnya forensik.
+5. Gunakan timing adaptif pada bagian Pacing: Makro dan Mikro. Jelaskan hold yang disengaja dan batas pengamatan.
+6. Berikan spesifikasi render atau kode untuk stack yang dipakai pengguna. Jangan memaksakan UI CapCut bila pengguna meminta workflow Gemini/agy-remotion.
 
 ## Gotchas
 
-- Jangan biarkan pengguna gonta-ganti tema di satu channel yang sama.
-- Jangan gunakan panduan UI CapCut; pengguna merender video secara otomatis melalui Gemini atau `agy-remotion` berbasis kode.
-- **DILARANG** menerapkan pendulum, *sine-wave float*, atau goyangan pada layer background 9:16—background wajib diam terkunci (`LOCKED`) seperti kamera tripod.
-- **DILARANG** membuat pendulum lambat (`< 2 Hz` atau `< 2°`) yang terasa lemot; pendulum objek depan wajib cepat (`2,8–3,8 Hz`, `±3,5°–6°`, `±12–18 px`).
-- **DILARANG** membiarkan 1 gambar diam > 0,7 detik atau menyisakan jeda gambar kosong setelah subtitle selesai dibaca (*dead hold*).
+- Jaga niche channel tetap konsisten, tetapi evaluasi kecocokan tiap ide terhadap pilar niche yang disepakati.
+- Jangan menyamakan pacing makro dengan frekuensi pergantian pose mikro.
+- Jangan melarang pan background, zoom, hold, atau gerak karakter secara mutlak; tentukan berdasarkan shot dan gaya.
+- Jangan memaksakan satu jumlah pose per detik, durasi hold maksimum, atau efek pendulum untuk semua video.
+- Jangan menyimpulkan metode produksi dari beberapa frame jarang atau menyebut pola satu kreator berlaku untuk kreator lain tanpa bukti.
+- Jangan menyebut teknik render, nama aset, timing milidetik, atau SFX sebagai terverifikasi bila belum diperiksa dari sumber yang tersedia.
+- Jangan mengarang nama SFX di luar references/sfx_catalog.json.
+- Utamakan output kode Gemini/agy-remotion untuk render otomatis; berikan langkah UI CapCut hanya bila pengguna memintanya.
