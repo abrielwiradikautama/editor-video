@@ -22,6 +22,7 @@ Periksa berkas dan project yang tersedia sebelum memilih alat.
 
 - **Edit project yang sudah ada:** gunakan aplikasi atau integrasi yang sesuai. Pertahankan track, relasi media, dan pengaturan project.
 - **Video baru dari brief dan PNG:** baca [pipeline aset PNG 2D](references/png_asset_creation.md), lalu siapkan struktur kerja dari [struktur project PNG](references/png_project_structure.md). Buat aset PNG hanya sebanyak yang dibutuhkan shotlist.
+- **Permintaan membuat PNG:** gunakan skill/tool imagegen yang tersedia untuk membuat gambar raster. Jika tidak tersedia, siapkan prompt yang dapat dipakai dan jelaskan bahwa file gambar belum dibuat.
 - **PNG pose sudah disediakan:** baca [animasi pose PNG](references/png_pose_animation.md). Jangan anggap PNG utuh sebagai layer terpisah.
 - **Project HyperFrames:** ikuti instruksi HyperFrames yang tersedia di workspace, tetapi gunakan hanya HTML/CSS/SVG/canvas 2D dan aset PNG. Jangan tambahkan scene Three.js.
 - **Footage tanpa project editor:** gunakan editor video yang tersedia; gunakan FFmpeg untuk trim, susun, crop, subtitle, audio, atau ekspor sederhana bila sesuai. Periksa media dengan `ffprobe` sebelum menyusun timeline.

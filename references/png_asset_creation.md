@@ -28,7 +28,7 @@ Satu shot dapat memakai satu background utuh dengan tokoh/teks overlay, satu gam
 
 ## 4. Buat gambar yang memang diperlukan
 
-Gunakan alat pembuatan gambar yang tersedia untuk menghasilkan **berkas PNG 2D**. Buat gambar dalam urutan ini bila relevan:
+Gunakan skill/tool imagegen yang tersedia untuk menghasilkan **berkas PNG 2D**. Bila tool gambar tidak tersedia, serahkan prompt yang siap dipakai dan nyatakan bahwa gambar belum dibuat. Buat gambar dalam urutan ini bila relevan:
 
 1. Latar atau frame penuh untuk shot yang membutuhkan lokasi baru.
 2. Tokoh dalam pose/ekspresi yang dibutuhkan, dengan latar transparan jika perlu dipisah.
