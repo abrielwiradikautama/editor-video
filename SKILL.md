@@ -1,11 +1,11 @@
 ---
 name: editor-video
-description: "Membuat atau menyunting video dengan aset 2D dan PNG: merancang shot dari brief pengguna, membuat ilustrasi PNG bila diminta, menganimasikan layer PNG, mengedit footage, dan mengekspor video. Tidak membuat scene atau render 3D."
+description: "Membuat atau menyunting video dengan gambar PNG 2D: merancang shot dari brief pengguna, membuat aset gambar bila diminta, menganimasikan layer PNG, mengedit footage, dan mengekspor video. Tidak membuat scene atau render 3D."
 ---
 
 # Editor Video
 
-Buat hasil video yang dapat ditinjau dan diedit. Untuk visual baru, gunakan aset ilustrasi 2D/PNG yang dibuat atau diberikan pengguna, lalu susun dan gerakkan dengan editor video atau komposisi 2D. Jangan mengubah pekerjaan menjadi pipeline 3D.
+Buat hasil video yang dapat ditinjau dan diedit. Untuk visual baru, gunakan gambar raster PNG 2D yang dibuat atau diberikan pengguna. Gaya dapat realistis, fotografis, ilustratif, atau mengikuti referensi yang diberikan; format PNG tidak menentukan gaya. Susun dan gerakkan gambar dengan editor video atau komposisi 2D. Jangan mengubah pekerjaan menjadi pipeline scene/render 3D.
 
 ## Batas kerja
 
@@ -24,6 +24,7 @@ Periksa berkas dan project yang tersedia sebelum memilih alat.
 - **Video baru dari brief dan PNG:** baca [pipeline aset PNG 2D](references/png_asset_creation.md), lalu siapkan struktur kerja dari [struktur project PNG](references/png_project_structure.md). Buat aset PNG hanya sebanyak yang dibutuhkan shotlist.
 - **Permintaan membuat PNG:** gunakan skill/tool imagegen yang tersedia untuk membuat gambar raster. Jika tidak tersedia, siapkan prompt yang dapat dipakai dan jelaskan bahwa file gambar belum dibuat.
 - **PNG pose sudah disediakan:** baca [animasi pose PNG](references/png_pose_animation.md). Jangan anggap PNG utuh sebagai layer terpisah.
+- **Video diberikan sebagai referensi gaya:** baca [pola dari empat referensi video](references/user_video_reference_patterns.md) bersama [pola visual Shorts](references/shorts_visual_patterns.md). Catat observasi sampel sebagai pola khusus referensi, bukan aturan universal.
 - **Project HyperFrames:** ikuti instruksi HyperFrames yang tersedia di workspace, tetapi gunakan hanya HTML/CSS/SVG/canvas 2D dan aset PNG. Jangan tambahkan scene Three.js.
 - **Footage tanpa project editor:** gunakan editor video yang tersedia; gunakan FFmpeg untuk trim, susun, crop, subtitle, audio, atau ekspor sederhana bila sesuai. Periksa media dengan `ffprobe` sebelum menyusun timeline.
 - **Referensi gaya Shorts:** baca [pola visual Shorts](references/shorts_visual_patterns.md) hanya jika pengguna memberi contoh atau meminta gaya tersebut.
@@ -40,7 +41,7 @@ Periksa berkas dan project yang tersedia sebelum memilih alat.
 
 ## Aturan aset PNG
 
-- Buat **ilustrasi 2D sebagai file gambar PNG**. Gunakan background PNG penuh untuk scene; gunakan PNG transparan untuk tokoh, properti, atau efek yang perlu dipisah.
+- Buat **gambar raster 2D sebagai file PNG** dengan gaya sesuai brief. Gambar boleh memakai perspektif, pencahayaan, atau tampilan realistis, tetapi aset tetap berupa gambar datar; jangan membangun atau merender scene 3D. Gunakan PNG penuh untuk scene; gunakan PNG transparan untuk tokoh, properti, atau efek yang perlu dipisah.
 - Pertahankan desain tokoh, pakaian, palet warna, bentuk, skala relatif, dan arah pandang dari shot ke shot. Buat lembar referensi karakter/style sebelum banyak variasi bila kontinuitas penting.
 - Simpan prompt, versi, dan status aset pada `plan/image_prompts.md`; pertahankan sumber pengguna di `assets/source/` dan hasil generasi di `assets/generated/`.
 - Jangan membakar caption, logo, atau tulisan yang harus presisi ke gambar generatif. Buat teks sebagai elemen terpisah di editor.

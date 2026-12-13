@@ -2,7 +2,7 @@
 
 ## Panduan visual
 
-- Format ilustrasi 2D:
+- Gaya gambar (realistis/fotografis, ilustratif, atau pilihan brief):
 - Gaya garis/tekstur:
 - Palet warna:
 - Ciri tokoh yang harus tetap sama:

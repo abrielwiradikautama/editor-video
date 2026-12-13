@@ -1,6 +1,6 @@
 # Template Project Shorts PNG
 
-Salin folder ini untuk project baru berbasis ilustrasi PNG 2D. Isi brief dan spesifikasi dari pengguna sebelum menetapkan format. Hapus kategori yang tidak dipakai. Template tidak berisi gambar, audio, caption, atau project editor contoh.
+Salin folder ini untuk project baru berbasis gambar PNG 2D. Isi brief dan spesifikasi dari pengguna sebelum menetapkan format. Hapus kategori yang tidak dipakai. Template tidak berisi gambar, audio, caption, atau project editor contoh.
 
 ## Isi
 

@@ -2,6 +2,8 @@
 
 Gunakan panduan ini hanya saat pengguna meminta mengedit dengan gaya video contoh yang dianalisis dalam percakapan AI Studio. Ini rangkuman pola visual untuk membantu keputusan editing, bukan template isi atau jaminan performa.
 
+Jika pengguna memberikan file video langsung sebagai referensi gaya, baca juga [catatan empat video referensi](user_video_reference_patterns.md). Bedakan pola dari sampel tersebut dengan analisis AI Studio yang dirangkum di bawah.
+
 ## Rangkaian visual yang dapat dipertimbangkan
 
 Analisis yang ditempel pengguna menyebut beberapa jenis beat yang berulang pada tiga Shorts: pembuka kreator/talking head, visual hook atau metafora, bukti/klip nyata, grafis penjelas, visual budaya pop atau relatable, punchline, lalu kembali ke kreator untuk CTA. Untuk edit yang diminta, ambil hanya beat yang didukung oleh footage, narasi, dan aset yang benar-benar tersedia.

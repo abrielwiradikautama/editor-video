@@ -1,6 +1,6 @@
 # Pipeline Aset PNG untuk Video 2D
 
-Gunakan saat pengguna meminta membuat video/adegan baru dari gambar 2D atau meminta gambar PNG yang akan dianimasikan. Pipeline ini memakai gambar raster dan komposisi 2D. Ia tidak memerlukan model, geometri, atau renderer 3D.
+Gunakan saat pengguna meminta membuat video/adegan baru dari gambar 2D atau meminta gambar PNG yang akan dianimasikan. Pipeline ini memakai gambar raster dan komposisi 2D; gaya gambarnya mengikuti brief dan boleh realistis/fotografis maupun ilustratif. Perspektif atau kedalaman boleh tampak di dalam gambar, tetapi pipeline tidak membangun model, geometri, atau scene/render 3D.
 
 ## 1. Tetapkan brief visual
 
@@ -8,7 +8,7 @@ Catat hanya hal yang sudah diberikan atau disetujui:
 
 - tujuan video, durasi yang diminta, rasio/aspek, resolusi, dan frame rate;
 - naskah, voiceover, urutan aksi, dan fakta yang harus terlihat;
-- gaya ilustrasi, palet, tokoh, pakaian, properti, latar, dan referensi yang disediakan;
+- gaya gambar (misalnya realistis/fotografis atau ilustratif), palet, tokoh, pakaian, properti, latar, dan referensi yang disediakan;
 - apakah hasil yang diminta berupa PNG, project edit, video final, atau kombinasinya.
 
 Jika naskah belum ada, jangan otomatis menulis atau merisetnya. Minta materi cerita hanya bila ketiadaannya menghalangi pembuatan yang diminta.
@@ -37,7 +37,7 @@ Gunakan skill/tool imagegen yang tersedia untuk menghasilkan **berkas PNG 2D**. 
 Setiap prompt gambar perlu menyebutkan subjek dan aksi, framing, rasio/ukuran yang diminta, gaya visual, konsistensi karakter, isi yang harus dihindari, serta transparansi bila dibutuhkan. Contoh kerangka:
 
 ```text
-Shot S03 — [aksi yang benar-benar ada di brief]. Ilustrasi 2D [gaya/palet yang disetujui],
+Shot S03 — [aksi yang benar-benar ada di brief]. Gambar raster PNG 2D [gaya/palet yang disetujui],
 [framing dan posisi subjek], konsisten dengan gambar acuan [nama file]. PNG [kanvas/aspek].
 [Background penuh / latar transparan]. Tanpa tulisan, caption, logo, watermark, atau elemen tambahan.
 ```

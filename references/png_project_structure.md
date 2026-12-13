@@ -1,6 +1,6 @@
 # Struktur Project Video Berbasis PNG
 
-Gunakan struktur ini untuk project baru yang membuat atau menganimasikan ilustrasi PNG. Bentuk ini mengikuti pemisahan yang berguna antara template produksi, aset/audio, skrip QA, dan referensi analisis. Sesuaikan jika aplikasi pengguna sudah punya struktur project sendiri.
+Gunakan struktur ini untuk project baru yang membuat atau menganimasikan gambar PNG 2D. Bentuk ini mengikuti pemisahan yang berguna antara template produksi, aset/audio, skrip QA, dan referensi analisis. Sesuaikan jika aplikasi pengguna sudah punya struktur project sendiri.
 
 ```text
 nama-project/
