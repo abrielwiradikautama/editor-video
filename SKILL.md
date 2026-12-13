@@ -24,7 +24,7 @@ Periksa berkas dan project yang tersedia sebelum memilih alat.
 - **Video baru dari brief dan PNG:** baca [pipeline aset PNG 2D](references/png_asset_creation.md), lalu siapkan struktur kerja dari [struktur project PNG](references/png_project_structure.md). Buat aset PNG hanya sebanyak yang dibutuhkan shotlist.
 - **Permintaan membuat PNG:** gunakan skill/tool imagegen yang tersedia untuk membuat gambar raster. Jika tidak tersedia, siapkan prompt yang dapat dipakai dan jelaskan bahwa file gambar belum dibuat.
 - **PNG pose sudah disediakan:** baca [animasi pose PNG](references/png_pose_animation.md). Jangan anggap PNG utuh sebagai layer terpisah.
-- **Video diberikan sebagai referensi gaya:** baca [pola dari empat referensi video](references/user_video_reference_patterns.md) bersama [pola visual Shorts](references/shorts_visual_patterns.md). Catat observasi sampel sebagai pola khusus referensi, bukan aturan universal.
+- **Video diberikan sebagai referensi gaya atau diminta dianalisis:** baca [pola dari empat referensi video](references/user_video_reference_patterns.md) dan [forensik referensi video](references/video_reference_forensics.md); baca [pola visual Shorts](references/shorts_visual_patterns.md) hanya bila relevan. Pisahkan frame yang diamati, keterangan pengguna, inferensi, dan klaim yang belum dicek.
 - **Project HyperFrames:** ikuti instruksi HyperFrames yang tersedia di workspace, tetapi gunakan hanya HTML/CSS/SVG/canvas 2D dan aset PNG. Jangan tambahkan scene Three.js.
 - **Footage tanpa project editor:** gunakan editor video yang tersedia; gunakan FFmpeg untuk trim, susun, crop, subtitle, audio, atau ekspor sederhana bila sesuai. Periksa media dengan `ffprobe` sebelum menyusun timeline.
 - **Referensi gaya Shorts:** baca [pola visual Shorts](references/shorts_visual_patterns.md) hanya jika pengguna memberi contoh atau meminta gaya tersebut.
@@ -47,6 +47,8 @@ Periksa berkas dan project yang tersedia sebelum memilih alat.
 - Jangan membakar caption, logo, atau tulisan yang harus presisi ke gambar generatif. Buat teks sebagai elemen terpisah di editor.
 - Jangan menyatakan transparansi, ukuran, atau format benar sebelum memeriksa file aktual. Bila alat tidak menghasilkan alpha, jelaskan keterbatasan dan jangan menganggap latar sudah transparan.
 - Bila gambar hanya berupa satu frame utuh, gerakkan sebagai gambar utuh dengan pan/zoom/cut atau buat aset baru bila memang diperlukan. Jangan mengarang bagian tubuh atau layer tersembunyi.
+- Saat menganalisis video jadi, bedakan jumlah keadaan visual yang tampak, jumlah pemakaian di timeline, dan jumlah file sumber unik. Video gabungan sendiri tidak membuktikan PNG transparan/layer terpisah atau file mana yang dipakai ulang.
+- Untuk pose swapping, catat aset yang berganti, rentang waktu, dan reuse pada ledger aset bila project memakai template. Jangan menetapkan kecepatan pose atau hitungan aset contoh sebagai kuota untuk video baru.
 
 ## Audio dan gaya
 

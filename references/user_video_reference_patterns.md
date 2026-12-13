@@ -32,3 +32,34 @@ Pada keempatnya, sampel menunjukkan campuran host atau adegan orang nyata dengan
 - Buat caption dan label presisi sebagai teks terpisah di editor, bukan teks yang digambar ke PNG generatif. Ikuti warna/posisi hanya jika pengguna ingin gaya referensi ini; jangan menambahkan nama perusahaan, logo, atau klaim baru.
 - Berkas referensi berukuran 1280×720. Jangan menganggapnya bukti bahwa ekspor harus 16:9 atau 9:16; gunakan rasio yang diminta pengguna atau project tujuan.
 - Jika ingin meniru gerak, ukur dari video asli pada titik yang relevan. Contact sheet ini hanya mendukung urutan visual umum, bukan estimasi cut atau gerakan yang akurat.
+
+## Kasus telaah video Garpu
+
+Bagian ini memakai catatan pengamatan pengguna pada analisis Google AI Studio dan pemeriksaan sampel tambahan pada `1000410927_small[1].mp4`. Baca [protokol forensik video referensi](video_reference_forensics.md) sebelum memakai timestamp atau menghitung aset.
+
+### Temuan dengan batas bukti
+
+- Metadata file: durasi `56.094708` dtk menurut `ffprobe`, 1280×720, 60 fps. Jangan mengganti angka metadata ini dengan durasi yang disebut AI Studio (`56.033` dtk) tanpa menjelaskan perbedaan sumber pengukuran.
+- Sampel pertama pada `00:00` memperlihatkan satu visual hook singkat dengan setan sebelum urutan pose makan yang dicatat pengguna.
+- **Catatan pengguna, 0–4,2 dtk:** pose garpu turun, pose garpu terangkat, pose menggulung/mengangkat mi dan membuka mulut, lalu reuse pose tubuh dengan perubahan ekspresi kepala dan kemunculan setan. Pengguna melaporkan tokoh/elemen sebagai PNG transparan dan latar terpisah.
+- **Catatan pengguna, sekitar 4,8–9,5 dtk:** raja duduk; pose pisau terangkat lalu digunakan pada daging; roti diangkat, diturunkan ke meja/saus, lalu dimakan. Pengguna melaporkan komposisi meja dan makanan dipakai tetap di antara perubahan pose.
+- Sampel visual tambahan pada interval 100 ms untuk 0–4,2 dtk dan 200 ms untuk 4–10 dtk mendukung adanya pose gambar yang berganti dan komposisi adegan yang sebagian besar tetap. Ini bukan pemeriksaan setiap frame dan tidak mengesahkan timestamp cut sampai milidetik.
+- Video ekspor yang terlihat tidak membuktikan apakah tokoh, latar, meja, atau properti berasal dari file PNG terpisah atau dari frame komposit penuh. Pernyataan transparansi/layer di atas adalah catatan pengguna, bukan sesuatu yang dapat dibaca dari alpha video.
+
+### Klaim yang belum terverifikasi
+
+- Analisis AI Studio awal menyebut 12 aset utama termasuk 11 klip I2V; analisis berikutnya menyebut sekitar 42–44 gambar PNG. Kedua hitungan itu saling bertentangan dan tidak didukung daftar file proyek sumber.
+- Ringkasan AI menyebut 12 scene, tetapi uraian rinci memberi label sampai Scene 13. Total aset unik, jumlah file transparan, dan reuse untuk 10–56 dtk belum diverifikasi terhadap proyek sumber atau pemeriksaan frame menyeluruh.
+- Jangan gunakan angka `42–44`, hitungan per scene, atau timestamp AI Studio setelah 10 dtk sebagai fakta atau default produksi. Simpan sebagai hipotesis sampai tiap klaim dicek.
+
+### Pelajaran yang dapat dipakai
+
+- Gerak yang tampak hidup dapat berasal dari pergantian gambar pose, cut yang tepat waktu, pan/zoom, atau gabungannya; jangan menyimpulkan I2V hanya dari gaya fotorealistis.
+- Pilih aset penuh, layer PNG transparan, atau gambar induk dengan varian edit berdasarkan brief dan hasil yang bisa diperiksa. Kunci latar/komposisi saat perlu kontinuitas, tetapi jangan menganggap model gambar akan mempertahankan piksel persis sama.
+- Hitung aset unik dari file/daftar sumber bila tersedia. Dari video saja laporkan jumlah keadaan visual yang teramati atau rentang perkiraan, dan tandai metode serta keyakinannya.
+
+## Analisis AI Studio untuk video Garam
+
+Lampiran yang sama juga berisi analisis AI Studio untuk video bertema garam, yang dipetakan dari isinya ke `1000411037_small[1].mp4` (durasi metadata `53.17` dtk). AI mengklaim sekitar 48–50 file PNG, sembilan latar, sekitar 40 pose, dan loop dua pose tiap 300 ms pada adegan kerja.
+
+Angka dan timing tersebut **belum diverifikasi** dari project sumber atau pemeriksaan rapat video ini. Analisis per 100 ms yang ditulis model tidak dengan sendirinya membuktikan bahwa setiap titik diperiksa pada media. Sampel tiap 4 detik yang terdokumentasi di atas hanya mendukung urutan visual umum. Gunakan temuan ini sebagai daftar hipotesis untuk diperiksa bila video Garam diminta dianalisis lebih lanjut; jangan jadikan hitungan 48–50 atau loop 300 ms sebagai fakta/default produksi.

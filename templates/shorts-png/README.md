@@ -6,6 +6,7 @@ Salin folder ini untuk project baru berbasis gambar PNG 2D. Isi brief dan spesif
 
 - `project.json`: metadata project dan lokasi folder.
 - `plan/scenes.csv`: shotlist dan pencatatan aset.
+- `plan/asset_timeline.csv`: pemakaian elemen visual per rentang waktu; bedakan ID visual dari ID file sumber dan tandai reuse.
 - `plan/image_prompts.md`: panduan gaya serta prompt dan versi aset terpilih.
 - `assets/`: sumber asli dan PNG yang disiapkan/dibuat.
 - `audio/`: voice, musik, dan SFX jika ada.

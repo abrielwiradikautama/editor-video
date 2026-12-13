@@ -2,6 +2,8 @@
 
 Gunakan saat pengguna memberi satu atau beberapa PNG pose dan meminta rangkaian itu disusun atau dianimasikan. PNG adalah aset sumber. Bila pengguna juga meminta gambar baru, ikuti [pipeline aset PNG 2D](png_asset_creation.md). Baca [workflow editing](video_editing_workflow.md) untuk pemilihan alat dan pemeriksaan hasil. Animasi menggunakan transformasi/komposisi 2D, bukan scene 3D.
 
+Jika sumber yang diberikan berupa video hasil jadi dan pengguna meminta analisis pose/reuse, ikuti [forensik video referensi](video_reference_forensics.md); jangan memakai aturan inventaris PNG di bawah untuk menebak file sumber dari video gabungan.
+
 ## Inventaris aset
 
 - Catat nama berkas, dimensi, transparansi yang terdeteksi, dan isi visual yang benar-benar tampak.

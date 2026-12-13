@@ -7,6 +7,7 @@ nama-project/
 ├── README.md                 # brief, spesifikasi output, status, cara membuka project
 ├── plan/
 │   ├── scenes.csv            # shotlist/timeline, aset, durasi, status
+│   ├── asset_timeline.csv    # pemakaian aset per rentang; pisahkan ID visual dan file sumber
 │   └── image_prompts.md      # panduan gaya, prompt dan versi hasil terpilih
 ├── assets/
 │   ├── source/               # file input pengguna; jangan ditimpa
