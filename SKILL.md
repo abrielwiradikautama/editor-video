@@ -9,9 +9,7 @@ Skill ini membantu menyunting video yang sudah ada dari footage, audio, subtitle
 
 ## Batas kerja
 
-Fokus hanya pada pekerjaan editing video: cut, susun ulang klip, rapikan jeda, pacing, caption, audio, transisi, efek visual, dan ekspor.
-
-Jangan beralih ke riset niche, pemilihan topik, penulisan naskah, strategi konten, atau analisis umum. Jangan membuat prompt gambar, storyboard produksi, atau aset baru kecuali pengguna meminta bagian itu secara langsung.
+Fokuskan setiap respons pada perubahan video atau project editing yang diminta. Lakukan kerja tambahan hanya jika diperlukan langsung untuk edit tersebut atau diminta pengguna.
 
 ## Cara bekerja
 
