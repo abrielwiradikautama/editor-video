@@ -45,4 +45,4 @@ Jangan menyebut AI video, keyframe, teknik layer, atau workflow editor sebagai f
 
 Buat hasil yang dapat dipindai cepat: aset/background, susunan, arah gerak atau pergantian pose, lalu SFX bila relevan. Pakai istilah yang mudah dieksekusi seperti “PNG ikan masuk dari kiri ke tengah”, “tukar pose mulut tertutup ke terbuka”, atau “geser background panorama ke kanan”. Jangan cantumkan koordinat X/Y, skala persen, derajat rotasi, nomor track, atau keyframe awal/akhir teknis kecuali diminta.
 
-Gunakan format ringkas pada [template output editing](references/visual_output_template.md). Untuk rekomendasi efek suara, gunakan hanya nama file yang benar-benar ada di references/sfx_catalog.json; jika tidak ada yang cocok, tulis “tanpa SFX” atau kosongkan.
+Gunakan format ringkas pada [template output editing](visual_output_template.md). Untuk rekomendasi efek suara, gunakan hanya nama file yang benar-benar ada di [katalog SFX](sfx_catalog.json); jika tidak ada yang cocok, tulis “tanpa SFX” atau kosongkan.
