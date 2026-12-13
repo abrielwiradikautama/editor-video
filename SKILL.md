@@ -1,47 +1,60 @@
 ---
 name: editor-video
-description: "Sunting footage atau project video yang sudah ada: potong dan susun klip, atur pacing, sinkronkan subtitle/audio, tambahkan overlay, animasikan PNG pose, dan ekspor."
+description: "Membuat atau menyunting video dengan aset 2D dan PNG: merancang shot dari brief pengguna, membuat ilustrasi PNG bila diminta, menganimasikan layer PNG, mengedit footage, dan mengekspor video. Tidak membuat scene atau render 3D."
 ---
 
 # Editor Video
 
-Kerjakan perubahan pada footage atau project editing yang benar-benar tersedia. Utamakan menghasilkan edit yang diminta, bukan hanya memberi analisis atau rencana ketika alat editing bisa digunakan.
+Buat hasil video yang dapat ditinjau dan diedit. Untuk visual baru, gunakan aset ilustrasi 2D/PNG yang dibuat atau diberikan pengguna, lalu susun dan gerakkan dengan editor video atau komposisi 2D. Jangan mengubah pekerjaan menjadi pipeline 3D.
 
-## Batas tugas
+## Batas kerja
 
-- Fokus pada editing, penyusunan klip dari aset yang diberikan, animasi pose PNG, dan ekspor video.
-- Jangan mengerjakan riset niche, analisis performa kanal, atau penulisan naskah sebagai bagian otomatis dari edit. Gunakan naskah, transkrip, dan referensi yang diberikan sebagai bahan editing.
-- Jangan mengarang isi footage, ucapan, timecode, aset, atau spesifikasi ekspor. Bedakan observasi dari asumsi.
-- Buat media atau adegan baru hanya bila diminta; jangan mengganti aset pengguna dengan hasil generatif secara diam-diam.
+- Kerjakan editing, pembuatan aset visual PNG 2D, animasi PNG, komposisi, audio, dan ekspor sesuai permintaan.
+- Gunakan naskah, transkrip, urutan cerita, serta fakta yang diberikan pengguna. Jangan otomatis melakukan riset niche, menulis naskah, atau mengarang fakta.
+- Jangan membuat visual baru, mengganti aset, atau mengubah gaya tanpa permintaan atau brief yang mendukungnya.
+- Jangan membangun atau merender scene 3D. Hindari Blender, Three.js, WebGL, model/mesh 3D, lighting 3D, dan Remotion Three. Gerak kamera yang diminta diwujudkan sebagai transformasi 2D atas gambar/layer PNG.
+- Jangan menyalin gambar, tokoh, shot, atau aset dari referensi. Gunakan referensi untuk mengamati prinsip visual; buat aset orisinal dan catat sumber/provenance.
+- Jangan menebak isi footage, dialog, timing, aset, atau spesifikasi ekspor. Bedakan hal yang diamati dari asumsi.
 
-## Pilih cara kerja
+## Pilih workflow
 
-Periksa workspace dan jenis project sebelum memilih alat.
+Periksa berkas dan project yang tersedia sebelum memilih alat.
 
-- **Project editor yang sudah ada:** edit di aplikasi atau integrasi yang memang menangani project itu. Pertahankan susunan track, aset, dan struktur project yang masih relevan.
-- **Project HyperFrames:** kenali dari `hyperframes.json` atau struktur `index.html`/`compositions`. Baca panduan HyperFrames yang tersedia di workspace dan edit komposisi project itu.
-- **Footage tanpa project editor:** gunakan alat video yang tersedia. Pakai FFmpeg untuk operasi yang sesuai seperti trim, concat, scale/crop yang diminta, subtitle, audio, dan ekspor. Ukur media dengan `ffprobe` sebelum mengatur timeline.
-- **Urutan pose PNG:** jika pengguna meminta menganimasikan PNG, menyusun pose, atau mengikuti workbook Peta Scene, baca [panduan animasi pose PNG](references/png_pose_animation.md).
-- **Gaya Shorts dari video contoh:** baca [pola visual Shorts](references/shorts_visual_patterns.md) hanya jika pengguna memberi contoh atau meminta gaya itu diterapkan.
+- **Edit project yang sudah ada:** gunakan aplikasi atau integrasi yang sesuai. Pertahankan track, relasi media, dan pengaturan project.
+- **Video baru dari brief dan PNG:** baca [pipeline aset PNG 2D](references/png_asset_creation.md), lalu siapkan struktur kerja dari [struktur project PNG](references/png_project_structure.md). Buat aset PNG hanya sebanyak yang dibutuhkan shotlist.
+- **PNG pose sudah disediakan:** baca [animasi pose PNG](references/png_pose_animation.md). Jangan anggap PNG utuh sebagai layer terpisah.
+- **Project HyperFrames:** ikuti instruksi HyperFrames yang tersedia di workspace, tetapi gunakan hanya HTML/CSS/SVG/canvas 2D dan aset PNG. Jangan tambahkan scene Three.js.
+- **Footage tanpa project editor:** gunakan editor video yang tersedia; gunakan FFmpeg untuk trim, susun, crop, subtitle, audio, atau ekspor sederhana bila sesuai. Periksa media dengan `ffprobe` sebelum menyusun timeline.
+- **Referensi gaya Shorts:** baca [pola visual Shorts](references/shorts_visual_patterns.md) hanya jika pengguna memberi contoh atau meminta gaya tersebut.
 
-## Alur edit
+## Alur kerja
 
-1. Tentukan perubahan dan file hasil yang diminta. Tanyakan hanya bila pilihan yang belum jelas dapat mengubah hasil secara material.
-2. Periksa project dan sumber yang relevan: durasi, resolusi, rasio, frame rate, audio, subtitle, track, dan lokasi aset bila dapat dibaca.
-3. Terapkan edit pada project atau media yang sesuai. Jaga bagian yang tidak diminta tetap utuh. Jangan memaksakan rasio 9:16, pergantian shot cepat, musik, transisi, atau efek tanpa dasar dari brief, project, atau referensi.
-4. Tinjau preview atau bagian hasil di sekitar titik edit. Perbaiki cut yang memutus ucapan/aksi, subtitle yang salah atau tertutup, audio yang tidak sinkron, media hilang, dan frame kosong.
-5. Ekspor bila diminta dan alat mendukung. Ambil spesifikasi dari brief atau project; bila tidak ada dan pilihan itu diperlukan, gunakan default project yang ada atau tanyakan pilihan yang mengubah hasil.
+1. **Pahami hasil yang diminta.** Identifikasi apakah pengguna meminta edit footage, video baru, gambar PNG, animasi pose, project edit, atau ekspor. Catat naskah/audio dan spesifikasi yang diberikan.
+2. **Audit bahan.** Periksa project, durasi, rasio, frame rate, audio, subtitle, gambar, transparansi, dan lokasi aset yang relevan. Pertahankan sumber asli.
+3. **Rencanakan shot dan aset.** Untuk pembuatan video baru, buat shotlist ringkas dengan waktu/beat, visual, aset PNG yang dibutuhkan, gerak 2D, dan audio. Jangan membuat aset yang belum dipakai.
+4. **Siapkan PNG 2D.** Buat atau olah gambar setelah brief visual jelas. Kunci ciri tokoh dan gaya lewat gambar referensi yang disediakan atau hasil yang sudah disetujui. Periksa dimensi, transparansi, keterbacaan, dan kesinambungan sebelum lanjut.
+5. **Rakit gerak 2D.** Susun latar, tokoh, properti, teks, dan efek sebagai layer. Gunakan cut, hold, pan, zoom, parallax 2D, atau pergantian pose sesuai kebutuhan; jangan mengklaim gambar utuh memiliki layer yang tidak ada.
+6. **Edit, preview, dan perbaiki.** Sinkronkan visual dengan ucapan/aksi. Periksa potongan, komposisi, teks, media hilang, frame kosong, dan audio sebelum ekspor.
+7. **Ekspor dan verifikasi.** Ikuti spesifikasi brief/project. Periksa file hasil yang benar-benar dibuat, termasuk durasi, ukuran, frame rate, stream audio/video, dan beberapa titik pemutaran bila alat mendukung.
 
-## Aset dan audio
+## Aturan aset PNG
 
-- Pertahankan file sumber. Simpan project atau ekspor sebagai file terpisah kecuali pengguna meminta menimpa file tertentu.
-- Gunakan subtitle/transkrip yang tersedia. Periksa ejaan dan sinkronisasi; jangan menebak ucapan yang tidak terdengar jelas.
-- Tambahkan SFX hanya bila mendukung edit. Katalog di [sfx_catalog.json](references/sfx_catalog.json) adalah petunjuk pencarian; pastikan nama file yang dipilih benar-benar ada di aset project sebelum memasukkannya.
-- Seimbangkan musik dan efek agar ucapan tetap jelas. Periksa clipping dan sinkronisasi bila alat mendukung pemeriksaan tersebut.
+- Buat **ilustrasi 2D sebagai file gambar PNG**. Gunakan background PNG penuh untuk scene; gunakan PNG transparan untuk tokoh, properti, atau efek yang perlu dipisah.
+- Pertahankan desain tokoh, pakaian, palet warna, bentuk, skala relatif, dan arah pandang dari shot ke shot. Buat lembar referensi karakter/style sebelum banyak variasi bila kontinuitas penting.
+- Simpan prompt, versi, dan status aset pada `plan/image_prompts.md`; pertahankan sumber pengguna di `assets/source/` dan hasil generasi di `assets/generated/`.
+- Jangan membakar caption, logo, atau tulisan yang harus presisi ke gambar generatif. Buat teks sebagai elemen terpisah di editor.
+- Jangan menyatakan transparansi, ukuran, atau format benar sebelum memeriksa file aktual. Bila alat tidak menghasilkan alpha, jelaskan keterbatasan dan jangan menganggap latar sudah transparan.
+- Bila gambar hanya berupa satu frame utuh, gerakkan sebagai gambar utuh dengan pan/zoom/cut atau buat aset baru bila memang diperlukan. Jangan mengarang bagian tubuh atau layer tersembunyi.
+
+## Audio dan gaya
+
+- Pertahankan voice/dialog sebagai fokus. Tambahkan musik dan SFX hanya bila diminta atau didukung brief dan aset yang benar-benar ada.
+- Katalog SFX hanya membantu pencarian. Pastikan file dengan nama persis tersedia di project sebelum memakainya.
+- Jangan memaksakan format 9:16, tempo cut tertentu, caption, filter, atau transisi. Ambil dari brief, project, atau referensi yang diminta.
 
 ## Hasil dan status
 
-- Jika project/video benar-benar diedit, laporkan perubahan, file hasil, dan pemeriksaan yang dilakukan.
-- Jika hanya dapat memberi instruksi karena alat editing tidak tersedia, berikan langkah atau timeline yang dapat dijalankan dan katakan dengan jelas bahwa file belum diedit atau dirender.
-- Jangan menyebut ekspor, preview, atau verifikasi berhasil tanpa memeriksa hasilnya. Gunakan [template hasil edit](references/edit_output_template.md) bila membantu merangkum pekerjaan.
-
+- Jika membuat aset, laporkan file PNG yang dihasilkan dan apakah transparansinya sudah diperiksa.
+- Jika mengedit atau merender video, laporkan project/output dan pemeriksaan yang benar-benar dilakukan.
+- Jika hanya membuat shotlist, prompt, atau rencana karena image/video tool tidak tersedia, katakan dengan jelas bahwa aset atau video belum dibuat.
+- Gunakan [template laporan hasil edit](references/edit_output_template.md) bila membantu. Jangan menyebut preview, ekspor, atau verifikasi berhasil tanpa memeriksa hasilnya.

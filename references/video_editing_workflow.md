@@ -14,6 +14,7 @@ Gunakan panduan ini untuk mengubah footage atau project video yang sudah tersedi
 - Footage: baca durasi, ukuran frame, rasio, frame rate, stream audio, dan metadata lain yang diperlukan memakai alat yang tersedia seperti `ffprobe`.
 - Subtitle/transkrip: gunakan file yang diberikan atau transkripsi yang dapat diperiksa. Tandai bagian ucapan yang tidak pasti dan jangan membuat dialog pengganti.
 - PNG pose: periksa urutan, ukuran, rasio, transparansi, dan perubahan pose. Jangan menganggap gambar memiliki layer terpisah.
+- Gambar baru untuk video: rencanakan shot dan daftar PNG dahulu, lalu ikuti [pipeline aset PNG 2D](png_asset_creation.md). Latar, tokoh, dan properti tetap berupa gambar; ilusi kedalaman memakai layer/parallax 2D, bukan scene 3D.
 
 ## 3. Terapkan edit di tempat yang tepat
 
@@ -47,4 +48,3 @@ Gunakan panduan ini untuk mengubah footage atau project video yang sudah tersedi
 ## 7. Laporkan hasil
 
 Ringkas perubahan yang diterapkan, path project atau video hasil, dan bagian yang diperiksa. Pisahkan tindakan yang sudah dilakukan dari saran atau langkah yang belum dijalankan.
-

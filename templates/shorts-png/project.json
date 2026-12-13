@@ -1,0 +1,27 @@
+{
+  "project_name": "replace-with-project-name",
+  "status": "template",
+  "output": {
+    "width": null,
+    "height": null,
+    "frame_rate": null,
+    "duration_seconds": null,
+    "container": null,
+    "codec": null,
+    "source": "fill-from-user-brief-or-existing-project"
+  },
+  "folders": {
+    "source_assets": "assets/source",
+    "generated_characters": "assets/generated/characters",
+    "generated_backgrounds": "assets/generated/backgrounds",
+    "generated_props": "assets/generated/props",
+    "generated_effects": "assets/generated/effects",
+    "voice": "audio/voice",
+    "music": "audio/music",
+    "sfx": "audio/sfx",
+    "edit_project": "edit",
+    "qa": "qa",
+    "exports": "exports"
+  },
+  "notes": "Replace template values with confirmed project details. Do not infer missing export settings."
+}

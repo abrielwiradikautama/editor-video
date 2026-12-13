@@ -1,6 +1,6 @@
 # Animasi Pose dari PNG
 
-Gunakan saat pengguna memberi satu atau beberapa PNG pose dan meminta rangkaian itu disusun atau dianimasikan. PNG adalah aset sumber. Baca [workflow editing](video_editing_workflow.md) untuk pemilihan alat dan pemeriksaan hasil.
+Gunakan saat pengguna memberi satu atau beberapa PNG pose dan meminta rangkaian itu disusun atau dianimasikan. PNG adalah aset sumber. Bila pengguna juga meminta gambar baru, ikuti [pipeline aset PNG 2D](png_asset_creation.md). Baca [workflow editing](video_editing_workflow.md) untuk pemilihan alat dan pemeriksaan hasil. Animasi menggunakan transformasi/komposisi 2D, bukan scene 3D.
 
 ## Inventaris aset
 
@@ -51,4 +51,3 @@ Jika diminta peta scene, berikan inventaris singkat dan tabel timeline yang cuku
 |---|---:|---:|---:|---|---|---|---|---|
 
 Jika pengguna meminta video jadi dan alat render tersedia, rakit/edit di project yang sesuai lalu periksa hasilnya. Jika hanya dapat memberi peta, katakan bahwa file video belum dirender. Jangan menjanjikan prompt BASE/EDIT atau gambar baru sudah dibuat jika tidak ada hasil berkasnya.
-
