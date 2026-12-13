@@ -1,34 +1,48 @@
 # Template Output Arahan Editing
 
-Pakai format ini untuk mengubah naskah menjadi petunjuk visual yang cepat dibaca dan langsung bisa dipraktikkan. Jangan menambahkan rincian teknis yang tidak diminta.
+Pilih format sesuai permintaan. Gunakan format ringkas untuk instruksi editing biasa. Gunakan peta scene saat pengguna meminta analisis scene, perencanaan aset/prompt, atau rincian produksi.
 
-## Panduan default
+## Arah editing ringkas
 
-- Buat daftar aset singkat terlebih dahulu. Tandai aset yang perlu dibuat, diduplikasi, atau dipakai ulang.
-- Kelompokkan timeline berdasarkan perubahan tempat, aksi, informasi, reaksi, atau punchline. Satu baris untuk satu momen visual; jangan mengurai setiap frame.
-- Setiap baris menjawab empat hal: aset/background, susunan, arah gerak atau pergantian pose, dan SFX bila relevan.
-- Sebut keyframe sebagai arah sederhana, misalnya “masuk dari kanan ke tengah” atau “background bergerak ke kiri”. Jangan tulis koordinat, angka skala, rotasi, nama track, atau detail aplikasi kecuali diminta.
+- Buat daftar aset singkat hanya jika membantu pengguna menyiapkan timeline.
+- Kelompokkan arahan berdasarkan perubahan tempat, aksi, informasi, reaksi, atau punchline. Satu baris untuk satu momen visual.
+- Setiap baris menjawab aset/background, susunan, arah gerak atau pergantian pose, dan SFX bila relevan.
+- Sebut gerak dengan arah sederhana, misalnya “masuk dari kanan ke tengah” atau “background bergerak ke kiri”. Jangan tulis koordinat, angka skala, rotasi, nama track, atau detail aplikasi kecuali diminta.
 - Gunakan waktu dari audio/SRT/video yang diperiksa. Jika belum diukur, tandai sebagai perkiraan atau hilangkan timecode.
 - Jangan mengarang nama aset atau file SFX. Gunakan label deskriptif untuk aset yang belum ada dan nama file katalog persis untuk SFX.
-- Jika pengguna meminta bedah forensik per frame, gunakan rincian tambahan hanya pada bagian itu dan pisahkan yang terlihat, inferensi, serta saran.
+- Jika pengguna meminta bedah forensik per frame, tambahkan rincian hanya pada bagian yang diminta dan pisahkan yang terlihat, klaim analisis, inferensi, serta saran.
 
-## Format siap pakai
+## Peta scene dan aset
 
-### Aset
-- **Background:** [nama/deskripsi; baru atau reuse]
-- **PNG/objek:** [karakter/props; pose atau ekspresi; jumlah duplikasi bila perlu]
+Untuk permintaan peta produksi, gunakan tabel ringkas berikut. Satu baris adalah satu scene, bukan satu frame.
 
-### Timeline
-- **[waktu | potongan narasi]** — **Aset & susunan:** [apa yang terlihat dan letaknya]. **Gerak:** [arah gerak, pan/zoom, atau pose-swap]. **SFX:** [nama persis dari katalog atau “tanpa SFX”].
+| ID / waktu | Potongan naskah | Pola | Aset baru / reuse | Pose atau keadaan utama | Gerak, edit, SFX |
+|---|---|---|---|---|---|
+| S01 / waktu nyata atau ±perkiraan | Kalimat atau beat | A pose chain; B still; C before/after; D bicara; E panorama; F perubahan waktu; G reveal; H reuse; I flash; J jeda grafis | 4 file baru / 1 reuse | A duduk → mulai menguap → menguap; B bereaksi → ikut menguap | Latar terkunci, zoom pelan; SFX dari katalog atau tanpa SFX |
+
+Catat jumlah **file unik baru** terpisah dari jumlah pemakaian gambar di timeline. Jika adegan membutuhkan banyak pose, sebut pose pentingnya; jangan buat satu baris untuk setiap gambar kecuali pengguna meminta daftar prompt lengkap. Tandai timecode/durasi yang belum diukur sebagai perkiraan.
+
+Jika pengguna meminta prompt gambar, buat daftar aset terpisah dan pakai ID yang sama seperti pada peta scene:
+
+| ID aset | Scene | Jenis | Gambar acuan | Prompt / perubahan |
+|---|---|---|---|---|
+| G01 | S01 | BASE | — | Tetapkan karakter, latar, komposisi, dan gaya |
+| G02 | S01 | EDIT | G01 | Ubah satu keadaan visual; pertahankan identitas dan latar |
+| U01 | S03 | REUSE | G01 | Pakai ulang tanpa prompt baru |
+
+BASE menetapkan jangkar identitas dan komposisi scene. EDIT mengubah keadaan visual yang disebut sambil mempertahankan jangkar. Untuk rangkaian pose, edit bisa merujuk gambar sebelumnya; jika identitas/latar mulai bergeser, ulangi dari BASE. Letakkan teks atau angka presisi di editor bila harus terbaca persis.
 
 ## Contoh singkat
 
-### Aset
-- **Background:** laut permukaan, lalu laut dalam.
-- **PNG/objek:** 6 PNG ikan yang disusun berkelompok; hiu dengan pose mulut tertutup dan terbuka.
+Contoh berikut memakai peta scene sumber sebagai ilustrasi. Jumlah dan timingnya tidak menjadi standar untuk video lain.
 
-### Timeline
-- **00:00–00:02 | “Ikan kecil berenang berkelompok.”** — **Aset & susunan:** BG laut permukaan; ikan dalam formasi 1–2–3 dengan satu ikan di depan. **Gerak:** kelompok masuk dari kiri ke tengah; geser BG pelan jika dibutuhkan. **SFX:** pilih file gelembung yang tersedia di katalog atau tanpa SFX.
-- **00:02–00:04 | “Predator muncul.”** — **Aset & susunan:** cut ke BG laut dalam; ikan bertahan di kiri, hiu di kanan. **Gerak:** hiu masuk dari kanan ke tengah; tukar pose mulut tertutup ke terbuka saat reveal. **SFX:** pilih file whoosh yang tersedia di katalog atau tanpa SFX.
+### Peta scene
 
-Contoh ini hanya menunjukkan bentuk jawaban. Sesuaikan adegan, durasi, susunan, dan gerak dengan naskah serta bahan yang benar-benar tersedia.
+| ID / waktu | Potongan naskah | Pola | Aset baru / reuse | Pose atau keadaan utama | Gerak, edit, SFX |
+|---|---|---|---|---|---|
+| S01 / sekitar 5 dtk (estimasi) | Dua teman mengobrol; seorang menguap dan temannya ikut menguap | A — rangkaian pose | 6 baru / 0 reuse | ngobrol → mulai menguap → menguap → teman bereaksi → menahan → ikut menguap | Pertahankan kafe dan framing; potong pose mengikuti narasi; zoom pelan; SFX hanya jika mendukung |
+
+### Prompt aset
+
+- G01 — BASE: dua teman di kafe, tetapkan pakaian, posisi, framing, dan pencahayaan.
+- G02–G06 — EDIT dari gambar acuan: pertahankan scene; ubah aksi/ekspresi sesuai urutan pose.
